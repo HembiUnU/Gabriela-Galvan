@@ -1,0 +1,124 @@
+/* Orden importa: tailwind primero, tokens después, capas al final. */
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Variantes personalizadas ------------------------------------- */
+/* Uso: <div class="group"> ... <span class="hocus:text-gold-400"> */
+@custom-variant hocus (&:hover, &:focus-visible);
+
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* Compensa el header sticky al saltar con anclas (#contacto) */
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-surface text-navy-900 font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-semibold text-balance;
+  }
+
+  p, li {
+    @apply text-pretty;
+  }
+
+  /* Precios, superficies, plazos: cifras alineadas en columnas */
+  .tnum, table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Foco visible en toda la página, coherente con la marca */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500 rounded-sm;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-navy-900;
+  }
+
+  /* Imágenes de propiedades: nunca deformar */
+  img, video {
+    @apply block max-w-full h-auto object-cover;
+  }
+}
+
+@layer components {
+  /* Contenedor de sección estándar ----------------------------- */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Ritmo vertical uniforme entre secciones -------------------- */
+  .section {
+    @apply py-16 sm:py-24 lg:py-32;
+  }
+
+  /* Etiqueta superior de sección ------------------------------- */
+  .eyebrow {
+    @apply text-eyebrow font-semibold uppercase text-gold-700;
+  }
+  .eyebrow-on-dark {
+    @apply text-eyebrow font-semibold uppercase text-gold-400;
+  }
+
+  /* Filete decorativo dorado ----------------------------------- */
+  .rule-gold {
+    @apply h-px w-16 bg-linear-to-r from-gold-400 to-transparent;
+  }
+
+  /* Placeholder de carga para tarjetas de propiedad ------------ */
+  .skeleton {
+    @apply animate-shimmer bg-navy-100;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-navy-100) 0%,
+      var(--color-navy-50) 50%,
+      var(--color-navy-100) 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+@layer utilities {
+  /* Degradado de marca para héroes y bloques oscuros ----------- */
+  .bg-brand-gradient {
+    background-image:
+      radial-gradient(120% 90% at 85% 0%, var(--color-navy-700) 0%, transparent 55%),
+      linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-navy-950) 100%);
+  }
+
+  /* Velo para texto sobre fotografía de fachadas --------------- */
+  .scrim-bottom {
+    background-image: linear-gradient(
+      to top,
+      rgb(6 18 42 / 0.88) 0%,
+      rgb(6 18 42 / 0.55) 35%,
+      transparent 75%
+    );
+  }
+
+  /* Texto con acento dorado en titulares ----------------------- */
+  .text-gold-gradient {
+    @apply bg-linear-to-br from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  /* Oculto visualmente pero legible por lectores de pantalla --- */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+}

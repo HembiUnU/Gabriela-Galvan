@@ -1,0 +1,148 @@
+/* =============================================================
+   Design tokens — Gabriela Galván | Asesora Inmobiliaria
+   Tailwind v4 (CSS-first). Cada variable aquí genera utilidades:
+   --color-navy-900  ->  bg-navy-900 / text-navy-900 / border-navy-900
+   --font-display    ->  font-display
+   --shadow-card     ->  shadow-card
+   --animate-fade-up ->  animate-fade-up
+   ============================================================= */
+
+@theme {
+  /* ---------- Marca: Azul marino (confianza, solidez) ---------- */
+  --color-navy-50:  #f2f5fa;
+  --color-navy-100: #e4eaf4;
+  --color-navy-200: #c4d0e6;
+  --color-navy-300: #94a9ce;
+  --color-navy-400: #5c79ae;
+  --color-navy-500: #375691;
+  --color-navy-600: #274177;
+  --color-navy-700: #1d3260;
+  --color-navy-800: #14264c;
+  --color-navy-900: #0b1b38; /* base de marca */
+  --color-navy-950: #06122a;
+
+  /* ---------- Acento: Dorado (prestigio, CTA secundario) -------
+     REGLA: dorado 300–400 SOLO sobre navy. Sobre blanco usar 700. */
+  --color-gold-50:  #fbf7ec;
+  --color-gold-100: #f6edd3;
+  --color-gold-200: #eddaa4;
+  --color-gold-300: #e0c170;
+  --color-gold-400: #d2a94a; /* acento canónico sobre navy */
+  --color-gold-500: #c08f2e;
+  --color-gold-600: #a67424;
+  --color-gold-700: #85591f; /* único dorado legible como texto sobre blanco */
+  --color-gold-800: #6d4820;
+  --color-gold-900: #5c3d1f;
+
+  /* ---------- Acción: Esmeralda (disponibilidad, éxito, WhatsApp) */
+  --color-emerald-50:  #ecfaf4;
+  --color-emerald-100: #d2f3e5;
+  --color-emerald-200: #a8e6cd;
+  --color-emerald-300: #71d1ae;
+  --color-emerald-400: #3cb68c;
+  --color-emerald-500: #1d9b72;
+  --color-emerald-600: #0f7d5c; /* CTA primario / badges "Disponible" */
+  --color-emerald-700: #0c6349;
+  --color-emerald-800: #0b4f3c;
+  --color-emerald-900: #093f31;
+
+  /* ---------- Neutros cálidos (evitan el gris "corporativo frío") */
+  --color-bone-50:  #fdfdfb;
+  --color-bone-100: #f8f7f4; /* fondo de sección alterna */
+  --color-bone-200: #efede7;
+  --color-bone-300: #e2dfd7;
+
+  --color-ink-300: #9aa2b1;
+  --color-ink-400: #757e8f;
+  --color-ink-500: #5a6478; /* texto secundario mín. AA */
+  --color-ink-600: #48505f;
+  --color-ink-700: #363d49;
+
+  /* ---------- Estado ---------- */
+  --color-danger:  #b42318;
+  --color-warning: #b54708;
+
+  /* ---------- Alias semánticos (usar estos en componentes) ------
+     Cambiar la marca = cambiar estas 8 líneas, no 40 componentes. */
+  --color-brand:        var(--color-navy-900);
+  --color-brand-soft:   var(--color-navy-700);
+  --color-accent:       var(--color-gold-400);
+  --color-accent-ink:   var(--color-gold-700);
+  --color-action:       var(--color-emerald-600);
+  --color-surface:      #ffffff;
+  --color-surface-alt:  var(--color-bone-100);
+  --color-hairline:     #e6e3dc;
+
+  /* ---------- Tipografía ----------
+     Display serif = calidez/patrimonio. UI sans = claridad de datos. */
+  --font-display: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Escala fluida: sin saltos bruscos entre 360px y 1440px */
+  --text-hero: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.03em;
+  --text-display: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.01em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  /* ---------- Radios ---------- */
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras tintadas en navy (nunca negro puro) ------ */
+  --shadow-hairline: 0 0 0 1px rgb(11 27 56 / 0.06);
+  --shadow-card: 0 1px 2px rgb(11 27 56 / 0.04), 0 8px 24px -12px rgb(11 27 56 / 0.18);
+  --shadow-card-hover: 0 2px 4px rgb(11 27 56 / 0.06), 0 20px 40px -16px rgb(11 27 56 / 0.28);
+  --shadow-panel: 0 32px 64px -24px rgb(11 27 56 / 0.32);
+  --shadow-cta: 0 10px 24px -10px rgb(15 125 92 / 0.55);
+  --shadow-gold: 0 10px 24px -10px rgb(210 169 74 / 0.5);
+
+  /* ---------- Movimiento ---------- */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-up: fade-up 0.7s var(--ease-out-soft) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-out-soft) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s var(--ease-in-out-soft) infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 1.25rem, 0); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to   { background-position: 200% 0; }
+  }
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgb(15 125 92 / 0.45); }
+    70%  { box-shadow: 0 0 0 14px rgb(15 125 92 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(15 125 92 / 0); }
+  }
+
+  /* ---------- Layout ---------- */
+  --breakpoint-xs: 26rem;   /* 416px  — móviles grandes */
+  --breakpoint-3xl: 100rem; /* 1600px — pantallas amplias */
+  --container-content: 46rem; /* medida óptima de lectura */
+  --container-shell: 80rem;   /* ancho máximo de secciones */
+}
