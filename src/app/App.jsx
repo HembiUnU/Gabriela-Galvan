@@ -1,19 +1,35 @@
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
+import { Hero } from "@/components/sections/Hero";
+import { TrustBar } from "@/components/sections/TrustBar";
+import { Developments } from "@/components/sections/Developments";
+import { About } from "@/components/sections/About";
+import { Process } from "@/components/sections/Process";
+import { LeadForm } from "@/components/sections/LeadForm";
+
 /**
- * Shell de la aplicación.
- * Fase 2 monta aquí Header / secciones de Home / Footer.
+ * Orden de secciones = recorrido de compra:
+ * qué vendo -> por qué yo -> cómo funciona -> hablemos.
+ *
+ * <Testimonials /> queda fuera hasta que haya reseñas reales. El componente
+ * y los datos siguen en el repo: cuando existan, se importa aquí y se pone
+ * `published: true` en data/testimonials.js. Se monta entre Process y LeadForm.
  */
 export default function App() {
   return (
-    <main className="section bg-brand-gradient min-h-dvh grid place-items-center">
-      <div className="shell text-center">
-        <p className="eyebrow-on-dark">Asesoría inmobiliaria</p>
-        <h1 className="mt-4 text-hero text-white">
-          Gabriela <span className="text-gold-gradient">Galván</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-content text-lead text-navy-200">
-          Sistema de diseño listo. Las secciones de la landing se montan en la fase 2.
-        </p>
-      </div>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <TrustBar />
+        <Developments />
+        <About />
+        <Process />
+        <LeadForm />
+      </main>
+      <Footer />
+      <WhatsAppFab />
+    </>
   );
 }

@@ -3,8 +3,14 @@
 @import "./theme.css";
 
 /* Variantes personalizadas ------------------------------------- */
-/* Uso: <div class="group"> ... <span class="hocus:text-gold-400"> */
-@custom-variant hocus (&:hover, &:focus-visible);
+/* hover solo en dispositivos con puntero real: en táctil, :hover se queda
+   pegado tras el tap y la tarjeta parece seleccionada cuando no lo está. */
+@custom-variant hocus {
+  @media (hover: hover) {
+    &:hover { @slot; }
+  }
+  &:focus-visible { @slot; }
+}
 
 @layer base {
   :root {

@@ -1,0 +1,123 @@
+import { BedDouble, Bath, Car, Ruler, MapPin, ArrowRight, Images } from "lucide-react";
+import { Media } from "@/components/ui/Media";
+import { Badge } from "@/components/ui/Badge";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { statusMeta } from "@/data/developments";
+import { creditSchemes } from "@/data/site";
+import { formatMXN, formatArea, formatCount } from "@/lib/format";
+import { waPropertyLink } from "@/lib/whatsapp";
+import { track } from "@/lib/analytics";
+
+const creditLabel = (id) => creditSchemes.find((c) => c.id === id)?.label ?? id;
+
+export function PropertyCard({ dev, onOpen }) {
+  const status = statusMeta[dev.status];
+  const cover = dev.gallery[0];
+
+  /* Solo se muestran los datos publicados: una casilla vacía resta más
+     credibilidad que la casilla ausente. */
+  const specs = [
+    { icon: BedDouble, value: formatCount(dev.bedrooms), label: "recámaras" },
+    { icon: Bath, value: formatCount(dev.bathrooms), label: "baños" },
+    dev.parking != null && {
+      icon: Car,
+      value: formatCount(dev.parking),
+      label: "autos",
+    },
+    dev.built != null && {
+      icon: Ruler,
+      value: formatArea(dev.built),
+      label: "construcción",
+    },
+  ].filter(Boolean);
+
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-card bg-white shadow-card ring-1 ring-navy-900/5 transition-shadow duration-300 ease-out-soft hover:shadow-card-hover">
+      <Media
+        src={cover?.src}
+        alt={`${dev.name} en ${dev.area}`}
+        className="aspect-4/3 w-full"
+        imgClassName="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.04]"
+      >
+        <div className="absolute inset-x-0 bottom-0 h-2/3 scrim-bottom" aria-hidden="true" />
+
+        <div className="absolute left-3 top-3">
+          <Badge tone={status.tone}>{status.label}</Badge>
+        </div>
+
+        {/* Señala que hay galería: el clic a la ficha se vuelve más probable */}
+        {dev.gallery.length > 1 && (
+          <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-pill bg-navy-950/45 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <Images className="size-3.5" aria-hidden="true" />
+            <span className="tnum">{dev.gallery.length}</span>
+            <span className="sr-only">fotos</span>
+          </span>
+        )}
+
+        <div className="absolute inset-x-4 bottom-3">
+          <p className="text-xs font-medium uppercase tracking-wide text-white/70">
+            {dev.priceFrom == null ? dev.model : "Desde"}
+          </p>
+          <p className="tnum font-display text-2xl font-semibold text-white">
+            {formatMXN(dev.priceFrom)}
+          </p>
+        </div>
+      </Media>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-display font-semibold text-navy-900">{dev.name}</h3>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-500">
+          <MapPin className="size-3.5 shrink-0 text-gold-700" />
+          {dev.zone} · {dev.area}
+        </p>
+
+        <p className="mt-3 text-sm leading-relaxed text-ink-500">{dev.blurb}</p>
+
+        <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-hairline py-4">
+          {specs.map(({ icon: Icon, value, label }) => (
+            <div key={label} className="flex items-center gap-2">
+              <Icon className="size-4 shrink-0 text-navy-400" strokeWidth={1.75} />
+              <div className="min-w-0">
+                <dt className="sr-only">{label}</dt>
+                <dd className="tnum truncate text-sm font-semibold text-navy-900">
+                  {value} <span className="font-normal text-ink-400">{label}</span>
+                </dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5">
+          {dev.credits.map((c) => (
+            <li key={c}>
+              <Badge tone="soft">{creditLabel(c)}</Badge>
+            </li>
+          ))}
+        </ul>
+
+        {/* Dos salidas: baja intención abre la ficha, alta intención va al chat */}
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          <button
+            type="button"
+            onClick={() => onOpen(dev)}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-pill border border-navy-900/15 px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors duration-200 hocus:border-navy-900/35 hocus:bg-navy-50"
+          >
+            Ver ficha y fotos
+            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </button>
+
+          <a
+            href={waPropertyLink(dev)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => track("cta_whatsapp", { source: "card", id: dev.id })}
+            aria-label={`Preguntar por ${dev.name} en WhatsApp`}
+            className="grid size-11 shrink-0 place-items-center rounded-pill bg-action text-white transition-colors duration-200 hocus:bg-emerald-700"
+          >
+            <WhatsAppIcon className="size-5" />
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}

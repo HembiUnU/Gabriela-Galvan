@@ -11,6 +11,7 @@
 | Acento texto claro | `gold-700` | `#85591f` | Único dorado legible como texto sobre blanco |
 | Acción / conversión | `emerald-600` | `#0f7d5c` | **CTA primario y solo eso** + estado "Disponible" |
 | Texto secundario | `ink-500` | `#5a6478` | Párrafos de apoyo, metadatos |
+| Texto terciario | `ink-400` | `#67707f` | Hints, etiquetas de specs, notas al pie |
 | Filete | `hairline` | `#e6e3dc` | Bordes de 1px, separadores |
 
 **Regla de escasez:** el esmeralda aparece como máximo **una vez por pantalla visible**.
@@ -29,11 +30,19 @@ el dorado adorna, el esmeralda convierte.
 | `gold-400` sobre `navy-900` | 7.75 | AAA |
 | `navy-900` sobre `gold-400` (botón dorado) | 7.75 | AAA |
 | `gold-700` sobre blanco | 6.09 | AA |
+| `navy-400` sobre `navy-950` | 5.06 | AA |
+| `ink-400` sobre blanco | 5.00 | AA |
+| `ink-400` sobre `bone-100` | 4.67 | AA |
+| `danger` sobre blanco (errores) | 6.57 | AA |
 | `ink-500` sobre blanco | 5.95 | AA |
 | Blanco sobre `emerald-600` (CTA) | 5.11 | AA |
 
 **Prohibido:** `gold-500` sobre blanco → 2.91, falla. `emerald-500` sobre blanco → 3.51,
 solo válido en texto ≥24px o iconografía.
+
+**Verifica siempre sobre `bone-100`, no solo sobre blanco.** Es el fondo alterno de
+media página y resta ~0.3 de ratio: `ink-400` pasaba en blanco y fallaba en bone hasta
+que se corrigió de `#757e8f` a `#67707f`.
 
 ## 3. Tipografía
 
