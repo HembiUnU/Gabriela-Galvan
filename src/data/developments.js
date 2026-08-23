@@ -11,9 +11,11 @@
  * Especificaciones tomadas de la documentación pública de cada desarrollo
  * (consultada el 2026-08-22) y verificables en sitio.
  *
- * @typedef {Object} Photo
- * @property {string} src   ruta en /public/properties/<slug>/
- * @property {string} alt   descripción real, no "foto 1"
+ * @typedef {Object} MediaItem
+ * @property {string} src      ruta en /public/properties/<slug>/
+ * @property {string} alt      descripción real, no "foto 1"
+ * @property {string} [poster] solo video: imagen de portada opcional; sin
+ *                             ella el navegador pinta el primer fotograma
  *
  * @typedef {Object} Development
  * @property {string}   id
@@ -30,7 +32,10 @@
  * @property {?number}  parking       null = dato no publicado
  * @property {?number}  built         m² de construcción; null = no publicado
  * @property {?number}  lot           null en vertical
- * @property {Photo[]}  gallery       la primera es la portada de la tarjeta
+ * @property {MediaItem[]} gallery    fotos y videos mezclados; el tipo se
+ *                                    deduce por la extensión (.mp4, .webm,
+ *                                    .mov). La primera es la portada de la
+ *                                    tarjeta, así que conviene que sea foto.
  * @property {string[]} highlights
  * @property {string[]} interior
  * @property {string[]} credits
@@ -60,15 +65,19 @@ export const developments = [
     built: 87,
     lot: null,
 
-    /* La primera imagen es la portada de la tarjeta. Añadir o quitar fotos
-       aquí es lo único necesario: el carrusel y el visor se ajustan solos. */
+    /* Fotos y video en el mismo arreglo. La primera es la portada de la
+       tarjeta. Añadir o quitar elementos aquí es lo único necesario: el
+       carrusel, los puntos, el recuento y el visor se ajustan solos. */
     gallery: [
-      { src: "/properties/dos-recamaras/1.jpg", alt: "Fachada del conjunto" },
-      { src: "/properties/dos-recamaras/2.jpg", alt: "Sala y comedor del departamento" },
-      { src: "/properties/dos-recamaras/3.jpg", alt: "Cocina integral" },
-      { src: "/properties/dos-recamaras/4.jpg", alt: "Recámara principal" },
-      { src: "/properties/dos-recamaras/5.jpg", alt: "Balcón con vista a las amenidades" },
-      { src: "/properties/dos-recamaras/6.jpg", alt: "Alberca y áreas comunes" },
+      {src: "/properties/departamento/portada_casa.jpeg", alt: "Fachada del conjunto" },
+      { src: "/properties/departamento/imagen6_casa.jpeg", alt: "Recamara principal" },
+      { src: "/properties/departamento/imagen2_casa.jpeg", alt: "Recamara secundaria" },
+      { src: "/properties/departamento/imagen1_casa.jpeg", alt: "Sala y comedor" },
+      { src: "/properties/departamento/imagen5_casa.jpeg", alt: "Sala con balcón y vista a las amenidades" },
+      { src: "/properties/departamento/imagen3_casa.jpeg", alt: "Baño completo" },
+      { src: "/properties/departamento/imagen4_casa.jpeg", alt: "Cocina" },
+      { src: "/properties/departamento/mapa_casa.jpeg", alt: "Vista desde arriba de la vivienda" },
+      { src: "/properties/departamento/video_casa.mp4", alt: "Recorrido en video por el departamento"},
     ],
 
     /* Amenidades: descriptores genéricos del inmueble, no copy publicitaria. */
@@ -108,7 +117,7 @@ export const developments = [
       { label: "Playa del Carmen", value: "65 km" },
     ],
 
-    credits: ["infonavit", "fovissste", "fonacot", "personal"],
+    credits: ["infonavit", "fovissste", "bancario", "propios"],
     audience: ["familia", "inversionista"],
     blurb:
       "87 m² sobre Av. Huayacán, dentro de un conjunto con 32,000 m² de áreas verdes, senderos y pet park.",

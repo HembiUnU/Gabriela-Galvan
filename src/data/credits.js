@@ -1,11 +1,10 @@
 /**
  * Selector de créditos.
  *
- * NOTA IMPORTANTE — verificar con Gabriela: la documentación pública del
- * desarrollo lista Infonavit, Fovissste, Fonacot y crédito personal, y NO
- * menciona crédito bancario. Aquí se publican los cuatro esquemas que pediste;
- * si bancario no aplica para este producto hay que quitar esa pestaña, y si
- * Fonacot sí aplica conviene añadirla (queda preparada abajo, desactivada).
+ * Los cuatro esquemas confirmados con Gabriela (2026-08-23). Fonacot quedó
+ * fuera: no lo maneja. La documentación pública del desarrollo sí lo listaba,
+ * así que si algún día vuelve a aplicar hay que añadirlo aquí y en
+ * data/site.js con el mismo id.
  *
  * Los requisitos son condiciones generales y estables de cada institución.
  * Montos, puntajes y tasas cambian: por eso el CTA lleva a revisar el caso
@@ -76,21 +75,6 @@ export const credits = [
       "Nada más: sin buró, sin trámite ante institución",
     ],
     note: "Pregúntame qué condiciones aplican hoy para pago de contado.",
-  },
-  {
-    id: "fonacot",
-    enabled: false, // activar si aplica para este producto
-    label: "Fonacot",
-    tagline: "Complemento de enganche",
-    body:
-      "No financia la vivienda completa, pero sirve para completar el enganche " +
-      "o los gastos de escrituración.",
-    requirements: [
-      "Relación laboral vigente en empresa afiliada a Fonacot",
-      "Antigüedad mínima según tu tipo de contrato",
-      "Identificación oficial y CURP",
-    ],
-    note: "Se combina con Infonavit o con crédito bancario.",
   },
 ];
 

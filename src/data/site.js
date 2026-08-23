@@ -26,7 +26,7 @@ export const site = {
   phone: "+52 998 657 2720",
   email: "gabriela.galvan.com.mx",
 
-  hours: "Lun–Sáb · 9:00–19:00 (hora del Sureste)",
+  hours: "Lun–Dom · 24 horas",
 
   social: {
     facebook:
@@ -44,12 +44,16 @@ export const valueProp = {
     "reviso tu crédito sin costo, te muestro el proyecto y te llevo hasta la escrituración.",
 };
 
-/** Esquemas de crédito que gestiona para este producto. */
+/**
+ * Esquemas de crédito que gestiona Gabriela.
+ * Los ids son los mismos que usa data/credits.js: un solo vocabulario para
+ * las insignias de la ficha y para las pestañas del selector.
+ */
 export const creditSchemes = [
-  { id: "infonavit", label: "Infonavit", note: "Individual y conyugal" },
+  { id: "infonavit", label: "Infonavit", note: "Individual y Cofinavit" },
   { id: "fovissste", label: "Fovissste", note: "Trabajadores del Estado" },
-  { id: "fonacot", label: "Fonacot", note: "Complemento de enganche" },
-  { id: "personal", label: "Crédito personal", note: "Y pago de contado" },
+  { id: "bancario", label: "Bancario", note: "Comparativa entre bancos" },
+  { id: "propios", label: "Recursos propios", note: "Contado o pago diferido" },
 ];
 
 /** Navegación por anclas. El orden refleja el recorrido de compra. */

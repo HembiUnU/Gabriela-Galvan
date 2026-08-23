@@ -30,7 +30,7 @@ export const process = [
     id: "tramite",
     step: 3,
     title: "Trámite de crédito y apartado",
-    duration: "4 a 8 semanas",
+    duration: "MISMA SEMANA",
     body:
       "Armamos el expediente y damos seguimiento al crédito. Yo me encargo de " +
       "los tiempos con la institución y te aviso de cada avance sin que tengas " +

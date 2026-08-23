@@ -30,6 +30,27 @@ Ahora mismo la galería espera 6 fotos, con este orden previsto:
 5. Amenidades (alberca / áreas comunes)
 6. Amenidades (deportivas)
 
+## Videos
+
+Puedes mezclar videos con las fotos en el mismo arreglo `gallery`. El tipo se
+detecta por la extensión: `.mp4`, `.webm` o `.mov`.
+
+En el carrusel el video se muestra con su primer fotograma y un botón de
+reproducción; al hacer clic se abre a pantalla completa **con controles**. No
+se reproduce dentro de la tarjeta a propósito: gastaría datos móviles y el
+carrusel podría avanzar encima mientras se ve.
+
+Recomendaciones:
+
+- **H.264 en `.mp4`** — es el formato que reproducen todos los navegadores.
+- **Menos de 20 MB** y menos de dos minutos. El video actual pesa 9.9 MB y
+  dura 1:26, que está bien.
+- **No lo pongas como primer elemento**: esa posición es la portada de la
+  tarjeta y ahí conviene una foto.
+- Si el primer fotograma sale feo, añade `poster: "/ruta/portada.jpg"` al
+  elemento del video en `src/data/developments.js`.
+- El audio nunca se reproduce solo; lo decide quien mira.
+
 ### Para cambiar cuántas fotos hay
 
 Edita el arreglo `gallery` de la ficha en `src/data/developments.js`. El

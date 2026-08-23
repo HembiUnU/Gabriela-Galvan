@@ -16,7 +16,7 @@ export const about = {
       "comprando, con cuánto te alcanza y qué sigue después de firmar.",
     "Comprar casa por primera vez da nervios, y con razón. Por eso trabajo con " +
       "una regla simple: nada de letras chiquitas ni costos ocultos. Si algo no " +
-      "te conviene, te lo digo — aunque signifique que no cierre la venta.",
+      "te conviene, te lo digo aunque signifique que no cierre la venta.",
   ],
 
   /** Los cuatro compromisos. Son promesas de servicio, no credenciales. */
@@ -26,7 +26,7 @@ export const about = {
       icon: "handshake",
       title: "Trato directo, sin intermediarios",
       body:
-        "Trabajo directamente con la asesora. La información que te doy " +
+        "Trabajo directamente con la desarrolladora. La información que te doy " +
         "es la de origen, no una versión de tercera mano.",
     },
     {
@@ -42,7 +42,7 @@ export const about = {
       icon: "clock",
       title: "Respuesta rápida",
       body:
-        "Contesto en horario laboral. Si estoy en una visita, te " +
+        "Contesto en cualquier horario del día. Si estoy en una visita, te " +
         "aviso a qué hora te marco.",
     },
   ],

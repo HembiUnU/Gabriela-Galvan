@@ -60,7 +60,7 @@ export function Hero() {
 
           <p className="mt-6 flex items-center gap-2 text-sm text-navy-200">
             <ShieldCheck className="size-4 shrink-0 text-gold-400" />
-            {site.affiliation} · Sin costo para ti · Respuesta el mismo día
+            {site.affiliation} · Sin costo para ti · Respuesta rápida
           </p>
 
           <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/12 pt-6">

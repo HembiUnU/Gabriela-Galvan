@@ -186,7 +186,7 @@ export function PropertyDrawer({ dev, onClose }) {
           Pedir información y precios
         </Button>
         <p className="mt-2.5 text-center text-xs text-ink-400">
-          Te respondo el mismo día. Si después quieres visitarlo, lo agendamos
+          Te daré respuesta rápida. Si después quieres visitarlo, lo agendamos
           por ahí.
         </p>
       </div>

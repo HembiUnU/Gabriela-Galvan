@@ -1,10 +1,11 @@
-import { BedDouble, Bath, Car, Ruler, MapPin, ArrowRight, Images } from "lucide-react";
+import { BedDouble, Bath, Car, Ruler, MapPin, ArrowRight, Images, Play } from "lucide-react";
 import { Media } from "@/components/ui/Media";
 import { Badge } from "@/components/ui/Badge";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { statusMeta } from "@/data/developments";
 import { creditSchemes } from "@/data/site";
 import { formatMXN, formatArea, formatCount } from "@/lib/format";
+import { countMedia } from "@/lib/media";
 import { waPropertyLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 
@@ -13,6 +14,7 @@ const creditLabel = (id) => creditSchemes.find((c) => c.id === id)?.label ?? id;
 export function PropertyCard({ dev, onOpen }) {
   const status = statusMeta[dev.status];
   const cover = dev.gallery[0];
+  const media = countMedia(dev.gallery);
 
   /* Solo se muestran los datos publicados: una casilla vacía resta más
      credibilidad que la casilla ausente. */
@@ -45,12 +47,21 @@ export function PropertyCard({ dev, onOpen }) {
           <Badge tone={status.tone}>{status.label}</Badge>
         </div>
 
-        {/* Señala que hay galería: el clic a la ficha se vuelve más probable */}
-        {dev.gallery.length > 1 && (
-          <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-pill bg-navy-950/45 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
-            <Images className="size-3.5" aria-hidden="true" />
-            <span className="tnum">{dev.gallery.length}</span>
-            <span className="sr-only">fotos</span>
+{/* Señala que hay galería: el video anunciado sube los clics a la ficha */}
+        {media.total > 1 && (
+          <span className="absolute right-3 top-3 flex items-center gap-2 rounded-pill bg-navy-950/45 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="flex items-center gap-1">
+              <Images className="size-3.5" aria-hidden="true" />
+              <span className="tnum">{media.photos}</span>
+              <span className="sr-only">fotos</span>
+            </span>
+            {media.videos > 0 && (
+              <span className="flex items-center gap-1 border-l border-white/25 pl-2">
+                <Play className="size-3" fill="currentColor" aria-hidden="true" />
+                <span className="tnum">{media.videos}</span>
+                <span className="sr-only">video</span>
+              </span>
+            )}
           </span>
         )}
 

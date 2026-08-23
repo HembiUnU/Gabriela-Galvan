@@ -43,12 +43,23 @@ export function Header() {
       </a>
 
       <div className="shell flex h-18 items-center justify-between gap-6">
-        <a href="#inicio" className="group shrink-0 leading-tight">
-          <span className="block font-display text-lg font-semibold text-white">
-            {site.name}
-          </span>
-          <span className="block text-[0.6875rem] uppercase tracking-[0.16em] text-gold-400">
-            {site.role}
+        <a href="#inicio" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
+          {/* alt vacío a propósito: el nombre va escrito al lado y un lector
+              de pantalla no debe anunciarlo dos veces. */}
+          <img
+            src="/Logo_Gabriela.png"
+            alt=""
+            width={40}
+            height={40}
+            className="size-9 shrink-0 rounded-xl ring-1 ring-white/10 transition-transform duration-300 ease-out-soft group-hover:scale-105 sm:size-10"
+          />
+          <span className="leading-tight">
+            <span className="block font-display text-base font-semibold text-white sm:text-lg">
+              {site.name}
+            </span>
+            <span className="block text-[0.625rem] uppercase tracking-[0.16em] text-gold-400 sm:text-[0.6875rem]">
+              {site.role}
+            </span>
           </span>
         </a>
 
