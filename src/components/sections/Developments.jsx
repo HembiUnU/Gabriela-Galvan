@@ -36,7 +36,7 @@ export function Developments() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Av. Huayacán, Cancún"
-            title="Los dos departamentos que te muestro"
+            title="El departamento que te muestro"
             lead="Trabajo directamente con la desarrolladora, así que el precio que te doy es el de lista: sin intermediarios ni comisión para ti."
           />
 
@@ -69,7 +69,16 @@ export function Developments() {
           )}
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        {/* Con un solo producto la rejilla deja la tarjeta descuadrada:
+            se centra y se le da ancho de lectura. */}
+        <div
+          className={cn(
+            "mt-12",
+            visible.length === 1
+              ? "mx-auto max-w-xl"
+              : "grid gap-6 sm:grid-cols-2"
+          )}
+        >
           {visible.map((dev, i) => (
             <Reveal key={dev.id} delay={Math.min(i, 3) * 90} className="h-full">
               <PropertyCard dev={dev} onOpen={openDev} />

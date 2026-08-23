@@ -14,18 +14,14 @@ Todo lo que está en esta carpeta se publica en la raíz del sitio:
 
 ## Galerías de los departamentos
 
-Cada ficha tiene su carrusel. Las fotos van numeradas y **la número 1 es la
+La ficha tiene un carrusel. Las fotos van numeradas y **la número 1 es la
 portada** que se ve en la tarjeta del listado.
 
-| Carpeta | Ficha |
-|---|---|
-| `properties/dos-recamaras/` | Departamentos de 2 recámaras (Av. Huayacán) |
-| `properties/tres-recamaras/` | Departamentos de 3 recámaras (Av. 127) |
+La ficha del departamento usa la carpeta `properties/dos-recamaras/`.
 
-Dentro de cada una: `1.jpg`, `2.jpg`, `3.jpg`… en **4:3 horizontal**,
-1600 × 1200 px.
+Dentro: `1.jpg`, `2.jpg`, `3.jpg`… en **4:3 horizontal**, 1600 × 1200 px.
 
-Ahora mismo cada galería espera 6 fotos, con este orden previsto:
+Ahora mismo la galería espera 6 fotos, con este orden previsto:
 
 1. Fachada del conjunto
 2. Sala y comedor

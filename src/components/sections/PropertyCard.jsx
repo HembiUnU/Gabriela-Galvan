@@ -102,7 +102,7 @@ export function PropertyCard({ dev, onOpen }) {
             onClick={() => onOpen(dev)}
             className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-pill border border-navy-900/15 px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors duration-200 hocus:border-navy-900/35 hocus:bg-navy-50"
           >
-            Ver ficha y fotos
+            Ver fotos y ficha
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
 

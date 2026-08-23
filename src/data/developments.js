@@ -1,5 +1,5 @@
 /**
- * Los dos productos que comercializa Gabriela.
+ * El producto que comercializa Gabriela.
  *
  * SIN AUTORIZACIÓN DE MARCA: cada ficha describe el inmueble por sus
  * características —hechos verificables en una visita— y no por el nombre
@@ -112,68 +112,6 @@ export const developments = [
     audience: ["familia", "inversionista"],
     blurb:
       "87 m² sobre Av. Huayacán, dentro de un conjunto con 32,000 m² de áreas verdes, senderos y pet park.",
-  },
-
-  {
-    id: "tres-recamaras",
-    officialName: "Vassari Residencial", // no publicar sin autorización
-    name: "Departamentos de 3 recámaras",
-    zone: "Cancún",
-    area: "Av. 127 · corredor Huayacán",
-    address: "Av. 127 #23, CP 77536, Cancún, Q.R.",
-    status: "preventa",
-    priceFrom: null,
-    unitType: "Departamento",
-    model: "Superficie por confirmar",
-    bedrooms: 3,
-    bathrooms: 2,
-    parking: null, // no publicado; confirmar con Gabriela
-    built: null, // no publicado; confirmar con Gabriela
-    lot: null,
-
-    gallery: [
-      { src: "/properties/tres-recamaras/1.jpg", alt: "Fachada del conjunto" },
-      { src: "/properties/tres-recamaras/2.jpg", alt: "Sala y comedor del departamento" },
-      { src: "/properties/tres-recamaras/3.jpg", alt: "Cocina integral" },
-      { src: "/properties/tres-recamaras/4.jpg", alt: "Recámara principal con baño" },
-      { src: "/properties/tres-recamaras/5.jpg", alt: "Alberca y family zone" },
-      { src: "/properties/tres-recamaras/6.jpg", alt: "Multicancha y área de calistenia" },
-    ],
-
-    highlights: [
-      "Alberca",
-      "Gimnasio al aire libre y calistenia",
-      "Multicancha deportiva",
-      "Pista de jogging",
-      "Pet park",
-      "Juegos infantiles",
-      "Zona de relajación",
-      "Jardín de convivencia",
-      "Zona familiar",
-      "Acceso con pórtico controlado",
-    ],
-    interior: [
-      "Área de sala–comedor",
-      "Cocina",
-      "Área de servicio",
-      "Recámara principal con baño",
-      "Dos recámaras secundarias",
-      "Segundo baño completo",
-    ],
-
-    scale: [],
-
-    distances: [
-      { label: "Centro comercial", value: "4.1 km" },
-      { label: "Supermercado", value: "4.9 km" },
-      { label: "Playa Langosta", value: "19.2 km" },
-      { label: "Playa Delfines / Mirador", value: "21.5 km" },
-    ],
-
-    credits: ["infonavit", "fovissste", "fonacot", "personal"],
-    audience: ["familia", "inversionista"],
-    blurb:
-      "Tres recámaras en preventa sobre el corredor de Huayacán, con más de diez amenidades y precio de etapa inicial.",
   },
 ];
 

@@ -53,7 +53,7 @@ export function Hero() {
             </Button>
 
             <Button as="a" href="#desarrollos" size="lg" variant="outline-light">
-              Ver los departamentos
+              Ver el departamento
               <ArrowDown className="size-4" />
             </Button>
           </div>
