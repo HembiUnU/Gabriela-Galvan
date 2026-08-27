@@ -36,15 +36,21 @@ export function waLink(message = defaultMessage) {
  */
 export function waPropertyLink(dev) {
   return waLink(
-    `Hola ${site.name}, me interesan los departamentos de ${dev.bedrooms} recámaras ` +
+    `Hola ${site.name}, vi tu página y me interesan los departamentos de ${dev.bedrooms} recámaras ` +
       `en ${dev.area}. ¿Me compartes precios y disponibilidad, y qué crédito me conviene?`
   );
 }
 
-/** Mensaje del bloque de crédito. */
-export function waCreditLink(scheme) {
-  return waLink(
-    `Hola ${site.name}, quiero asesoría para comprar con ${scheme}. ` +
-      `¿Me ayudas a revisar cuánto me prestan?`
-  );
+/**
+ * Mensaje del selector de financiamiento.
+ *
+ * Cada esquema trae su propia frase en `waAsk` (data/credits.js) porque no
+ * todos son crédito: quien paga de contado no pide prestado, y un mensaje
+ * que le hable de préstamos delata que está armado con plantilla.
+ */
+export function waCreditLink(credit) {
+  const ask =
+    credit?.waAsk ??
+    `quiero asesoría para comprar con ${credit?.label ?? "este esquema"}.`;
+  return waLink(`Hola ${site.name}, vi tu página y ${ask}`);
 }

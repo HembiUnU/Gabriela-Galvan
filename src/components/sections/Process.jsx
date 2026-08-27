@@ -23,7 +23,7 @@ export function Process() {
               {/* Conector: solo entre pasos, nunca después del último */}
               {i < process.length - 1 && (
                 <span
-                  className="absolute left-5 top-12 h-[calc(100%+2rem)] w-px bg-linear-to-b from-gold-400/40 to-transparent lg:left-12 lg:top-5 lg:h-px lg:w-[calc(100%-1rem)] lg:bg-linear-to-r"
+                  className="absolute left-5 top-12 h-[calc(100%+2rem)] w-px bg-gold-400/35 lg:left-12 lg:top-5 lg:h-px lg:w-[calc(100%-1rem)]"
                   aria-hidden="true"
                 />
               )}

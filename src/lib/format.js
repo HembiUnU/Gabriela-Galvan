@@ -28,7 +28,12 @@ export function formatArea(m2) {
   return `${new Intl.NumberFormat("es-MX").format(m2)} m²`;
 }
 
-/** 2.5 -> "2.5" ; 3 -> "3" (evita "3.0" en baños) */
+/**
+ * 2.5 -> "2.5" ; 3 -> "3" (evita "3.0" en baños).
+ * Algunos campos admiten texto libre ("2 cajones en PB"): se devuelven tal
+ * cual en lugar de reventar al intentar formatearlos como número.
+ */
 export function formatCount(n) {
+  if (typeof n !== "number" || Number.isNaN(n)) return String(n ?? "");
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }

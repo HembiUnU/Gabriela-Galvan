@@ -108,7 +108,7 @@ export function LeadForm() {
                     </Field>
 
                     <Field
-                      label="Tu WhatsApp"
+                      label="Tu Número de celular"
                       required
                       error={errors.whatsapp}
                       hint="A 10 dígitos, con lada"

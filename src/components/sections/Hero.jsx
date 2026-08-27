@@ -1,6 +1,5 @@
 import { ArrowDown, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Media } from "@/components/ui/Media";
 import { site, valueProp, creditSchemes } from "@/data/site";
@@ -22,15 +21,10 @@ export function Hero() {
 
       <div className="shell flex min-h-[92dvh] flex-col justify-end pb-16 pt-28 sm:min-h-[88dvh] sm:pb-20 lg:pb-24 lg:pt-36">
         <div className="max-w-3xl animate-fade-up">
-          <Badge tone="light" className="mb-7">
-            <span className="size-1.5 rounded-pill bg-gold-400" aria-hidden="true" />
-            {site.zone}
-          </Badge>
-
           <h1 className="text-hero text-white">
             Tu departamento en{" "}
-            <span className="text-gold-gradient">Av. Huayacán</span>, sin
-            perderte en el proceso
+            <span className="text-gold-400">Av. Huayacán</span>, sin perderte en
+            el proceso
           </h1>
 
           {/* Una sola promesa. Antes había dos párrafos compitiendo por la misma atención. */}

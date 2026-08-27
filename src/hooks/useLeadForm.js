@@ -25,7 +25,7 @@ function validate(values) {
   }
   const digits = values.whatsapp.replace(/\D/g, "");
   if (digits.length < 10) {
-    errors.whatsapp = "Necesito los 10 dígitos de tu WhatsApp.";
+    errors.whatsapp = "Necesito los 10 dígitos de tu número de celular.";
   } else if (digits.length > 13) {
     errors.whatsapp = "Revisa el número, tiene dígitos de más.";
   }
@@ -41,7 +41,7 @@ function buildMessage(v) {
     `Hola ${site.name}, quiero información sobre los departamentos en ${site.zone}.`,
     "",
     `*Nombre:* ${v.nombre.trim()}`,
-    `*WhatsApp:* ${v.whatsapp.trim()}`,
+    `*Número de celular:* ${v.whatsapp.trim()}`,
     `*Crédito:* ${labelOf(creditOptions, v.credito)}`,
     v.presupuesto ? `*Presupuesto:* ${labelOf(budgetOptions, v.presupuesto)}` : null,
     `*Mejor horario:* ${labelOf(scheduleOptions, v.horario)}`,

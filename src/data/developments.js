@@ -61,7 +61,7 @@ export const developments = [
     model: "87 m² de construcción",
     bedrooms: 2,
     bathrooms: 2,
-    parking: 1,
+    parking: "2 cajones en PB",
     built: 87,
     lot: null,
 

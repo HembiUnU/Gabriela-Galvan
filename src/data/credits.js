@@ -27,6 +27,8 @@ export const credits = [
       "Identificación oficial y CURP",
     ],
     note: "Si tu pareja también cotiza, pueden unir créditos y subir el monto.",
+    waAsk:
+      "quiero asesoría para comprar con crédito Infonavit. ¿Me ayudas a revisar cuánto me prestan?",
   },
   {
     id: "fovissste",
@@ -43,6 +45,8 @@ export const credits = [
       "Identificación oficial y CURP",
     ],
     note: "También existe el esquema conyugal con Infonavit si tu pareja cotiza al IMSS.",
+    waAsk:
+      "quiero asesoría para comprar con crédito Fovissste. ¿Me ayudas a revisar cuánto me prestan?",
   },
   {
     id: "bancario",
@@ -59,6 +63,8 @@ export const credits = [
       "Identificación oficial, CURP y comprobante de domicilio",
     ],
     note: "Comparamos condiciones entre bancos antes de que te decidas por uno.",
+    waAsk:
+      "quiero asesoría para comprar con crédito bancario. ¿Me ayudas a revisar cuánto me prestan?",
   },
   {
     id: "propios",
@@ -75,6 +81,10 @@ export const credits = [
       "Nada más: sin buró, sin trámite ante institución",
     ],
     note: "Pregúntame qué condiciones aplican hoy para pago de contado.",
+    /* Aquí no hay crédito ni préstamo: preguntar "cuánto me prestan" delata
+       que el mensaje está armado con plantilla. */
+    waAsk:
+      "quiero comprar con recursos propios. ¿Me compartes precios y qué condiciones aplican para pago de contado?",
   },
 ];
 

@@ -82,9 +82,9 @@
     @apply text-eyebrow font-semibold uppercase text-gold-400;
   }
 
-  /* Filete decorativo dorado ----------------------------------- */
+  /* Filete decorativo dorado: color plano, sin desvanecido ----- */
   .rule-gold {
-    @apply h-px w-16 bg-linear-to-r from-gold-400 to-transparent;
+    @apply h-px w-16 bg-gold-400;
   }
 
   /* Placeholder de carga para tarjetas de propiedad ------------ */
@@ -116,11 +116,6 @@
       rgb(6 18 42 / 0.55) 35%,
       transparent 75%
     );
-  }
-
-  /* Texto con acento dorado en titulares ----------------------- */
-  .text-gold-gradient {
-    @apply bg-linear-to-br from-gold-200 via-gold-400 to-gold-600 bg-clip-text text-transparent;
   }
 
   /* Oculto visualmente pero legible por lectores de pantalla --- */

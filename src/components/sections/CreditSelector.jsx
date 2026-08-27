@@ -142,7 +142,7 @@ export function CreditSelector() {
           </p>
           <Button
             as="a"
-            href={waCreditLink(current.label)}
+            href={waCreditLink(current)}
             target="_blank"
             rel="noopener noreferrer"
             size="lg"
