@@ -102,7 +102,7 @@ export function About() {
                 onClick={() => track("cta_whatsapp", { source: "about" })}
               >
                 <WhatsAppIcon className="size-5" />
-                Platiquemos sin compromiso
+                Quiero conocer las opciones
               </Button>
             </Reveal>
           </div>

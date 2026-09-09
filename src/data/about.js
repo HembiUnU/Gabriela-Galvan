@@ -4,7 +4,7 @@
  * trayectoria larga, la razón para escribirle es ella.
  */
 export const about = {
-  photo: "/gabriela.jpeg",
+  photo: "/new_gab.jpeg",
   photoAlt: "Gabriela Galván Rodríguez, asesora inmobiliaria en Cancún",
 
   headline: "Te acompaño de inicio a fin",
