@@ -24,7 +24,9 @@ export const site = {
   /* Se guarda legible; el helper de wa.me lo normaliza a dígitos. */
   whatsapp: "+52 998 657 2720",
   phone: "+52 998 657 2720",
-  email: "gabriela.galvan.com.mx",
+  /* null hasta tener un correo profesional válido. Mientras lo sea, el
+     aviso de privacidad ofrece solo WhatsApp como canal de derechos ARCO. */
+  email: null,
 
   hours: "Lun–Dom · 24 horas",
 
@@ -58,7 +60,7 @@ export const creditSchemes = [
 
 /** Navegación por anclas. El orden refleja el recorrido de compra. */
 export const nav = [
-  { label: "El departamento", href: "#desarrollos" },
+  { label: "Residenciales", href: "#residenciales" },
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Asesoría", href: "#asesoria" },
   { label: "Contacto", href: "#contacto" },

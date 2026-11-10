@@ -1,24 +1,29 @@
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { PropertyCard } from "./PropertyCard";
-import { PropertyDrawer } from "./PropertyDrawer";
-import { developments, zones } from "@/data/developments";
+import { ResidencialBlock } from "./ResidencialBlock";
+import { ModelDrawer } from "./ModelDrawer";
+import { residenciales, zones, totalModels } from "@/data/residenciales";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
-export function Developments() {
+export function Residenciales() {
   const [zone, setZone] = useState("Todas");
+  /* Un solo estado con las dos piezas: la ficha necesita el modelo y el
+     residencial al que pertenece para mostrar amenidades y ubicación. */
   const [selected, setSelected] = useState(null);
 
   const visible = useMemo(
-    () => (zone === "Todas" ? developments : developments.filter((d) => d.zone === zone)),
+    () =>
+      zone === "Todas"
+        ? residenciales
+        : residenciales.filter((r) => r.zone === zone),
     [zone]
   );
 
-  function openDev(dev) {
-    setSelected(dev);
-    track("view_development", { id: dev.id });
+  function openModel(residencial, model) {
+    setSelected({ residencial, model });
+    track("view_model", { residencial: residencial.id, model: model.id });
   }
 
   function pickZone(z) {
@@ -27,16 +32,24 @@ export function Developments() {
   }
 
   return (
-    <section id="desarrollos" className="section bg-surface">
+    <section id="residenciales" className="section bg-surface">
       <div className="shell">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            eyebrow="Av. Huayacán, Cancún"
-            title="El departamento que te muestro"
-            lead="Trabajo directamente con la desarrolladora, así que el precio que te doy es el de lista."
+            eyebrow="Dónde puedes comprar"
+            title={
+              residenciales.length === 1
+                ? "El residencial que represento"
+                : "Los residenciales que represento"
+            }
+            lead={
+              totalModels === 1
+                ? "Trabajo directamente con la desarrolladora, así que el precio que te doy es el de lista."
+                : "Cada residencial tiene sus propios modelos. Las amenidades son del conjunto; lo que cambia entre modelos es la distribución."
+            }
           />
 
-          {/* Con un solo desarrollo el filtro es ruido; aparece al crecer el inventario */}
+          {/* Con una sola zona el filtro es ruido; aparece al crecer el catálogo */}
           {zones.length > 2 && (
             <Reveal className="shrink-0">
               <div
@@ -65,29 +78,24 @@ export function Developments() {
           )}
         </div>
 
-        {/* Con un solo producto la rejilla deja la tarjeta descuadrada:
-            se centra y se le da ancho de lectura. */}
-        <div
-          className={cn(
-            "mt-12",
-            visible.length === 1 ? "mx-auto max-w-xl" : "grid gap-6 sm:grid-cols-2"
-          )}
-        >
-          {visible.map((dev, i) => (
-            <Reveal key={dev.id} delay={Math.min(i, 3) * 90} className="h-full">
-              <PropertyCard dev={dev} onOpen={openDev} />
-            </Reveal>
+        <div className="mt-12 space-y-16">
+          {visible.map((residencial) => (
+            <ResidencialBlock
+              key={residencial.id}
+              residencial={residencial}
+              onOpenModel={openModel}
+            />
           ))}
         </div>
 
         {visible.length === 0 && (
           <p className="mt-12 rounded-card bg-surface-alt p-8 text-center text-ink-500">
-            Ahora mismo no tengo inventario publicado en esta zona.
+            Ahora mismo no tengo residenciales publicados en esta zona.
           </p>
         )}
       </div>
 
-      <PropertyDrawer dev={selected} onClose={() => setSelected(null)} />
+      <ModelDrawer selection={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

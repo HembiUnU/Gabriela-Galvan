@@ -12,23 +12,47 @@ Todo lo que está en esta carpeta se publica en la raíz del sitio:
 | `og/portada.jpg` | Vista previa al compartir por WhatsApp | 1.91:1 exacta | 1200 × 630 px |
 | `favicon.svg` | Icono de la pestaña | Cuadrada | 64 × 64 px |
 
-## Galerías de los departamentos
+## Dónde va cada foto
 
-La ficha tiene un carrusel. Las fotos van numeradas y **la número 1 es la
-portada** que se ve en la tarjeta del listado.
+El catálogo se organiza en **residenciales → modelos**, y la carpeta refleja
+esa jerarquía. Estas carpetas ya existen y están vacías esperando fotos:
 
-La ficha del departamento usa la carpeta `properties/dos-recamaras/`.
+    public/properties/
+      almaha/
+        conjunto/    ✅ fachada y vista aérea
+        aliso/       ✅ interior + recorrido en video
+      vassari/
+        conjunto/    ⬜ fachada, amenidades, acceso
+        arezzo/      ⬜ interior del modelo Arezzo
+      zivalam/
+        conjunto/    ⬜ fachada, amenidades, lobby
+        dorinta/     ⬜ interior del modelo Dorinta
+        fericit/     ⬜ interior del modelo Fericit
+        liniste/     ⬜ interior del modelo Liniste
 
-Dentro: `1.jpg`, `2.jpg`, `3.jpg`… en **4:3 horizontal**, 1600 × 1200 px.
+**La regla:** si la foto muestra algo que comparten todos los modelos
+—fachada, alberca, gimnasio, caseta, áreas verdes— va en `conjunto/`. Si
+muestra el interior de una unidad concreta, va en la carpeta de ese modelo.
 
-Ahora mismo la galería espera 6 fotos, con este orden previsto:
+**Dónde se ve cada galería**
 
-1. Fachada del conjunto
-2. Sala y comedor
-3. Cocina
-4. Recámara principal
-5. Amenidades (alberca / áreas comunes)
-6. Amenidades (deportivas)
+- La del **conjunto** aparece en la cabecera del bloque del residencial.
+- La del **modelo** aparece en su tarjeta (la 1ª foto es la portada).
+- La **ficha** une las dos: primero el interior del modelo, después el conjunto.
+
+**Formato:** 4:3 horizontal, 1600 × 1200 px, comprimidas. El nombre del
+archivo da igual —lo mapea `src/data/residenciales.js`— pero conviene que se
+entienda.
+
+## Publicar un residencial
+
+Cada residencial y cada modelo tienen un campo `published` en
+`src/data/residenciales.js`. Mientras esté en `false` no aparece en la
+página. Vassari y Zivalam están en `false` hasta tener fotos y ficha técnica:
+un residencial a medias se ve peor que no estar.
+
+Para publicarlo: completa los `TODO` del objeto, conecta las fotos y cambia
+`published: false` por `published: true`.
 
 ## Videos
 
@@ -48,12 +72,13 @@ Recomendaciones:
 - **No lo pongas como primer elemento**: esa posición es la portada de la
   tarjeta y ahí conviene una foto.
 - Si el primer fotograma sale feo, añade `poster: "/ruta/portada.jpg"` al
-  elemento del video en `src/data/developments.js`.
+  elemento del video en `src/data/residenciales.js`.
 - El audio nunca se reproduce solo; lo decide quien mira.
 
 ### Para cambiar cuántas fotos hay
 
-Edita el arreglo `gallery` de la ficha en `src/data/developments.js`. El
+Edita el arreglo `gallery` del residencial o del modelo en
+`src/data/residenciales.js`. El
 carrusel, los puntos, el contador y el visor a pantalla completa se ajustan
 solos: no hay que tocar ningún componente.
 

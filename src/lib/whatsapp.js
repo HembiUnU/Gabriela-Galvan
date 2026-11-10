@@ -29,17 +29,34 @@ export function waLink(message = defaultMessage) {
 }
 
 /**
- * Mensaje específico del inmueble. Describe la unidad en lugar de nombrarla:
- * sin autorización de marca no se publica el nombre comercial, y aun así el
- * mensaje llega lo bastante concreto para que Gabriela sepa de qué se habla.
- * No cita precio a propósito: la desarrolladora no publica lista.
+ * Mensaje de un modelo concreto dentro de un residencial.
+ *
+ * Nombrar residencial y modelo sube la tasa de respuesta: Gabriela abre el
+ * chat sabiendo exactamente qué unidad se está preguntando, sin tener que
+ * averiguarlo. No cita precio a propósito: no hay lista publicada.
  */
-export function waPropertyLink(dev) {
+export function waModelLink(residencial, model) {
+  // Sin ficha técnica cargada, el mensaje omite las recámaras en vez de
+  // decir "de null recámaras".
+  const recamaras =
+    model.bedrooms != null ? ` de ${model.bedrooms} recámaras` : "";
   return waLink(
-    `Hola ${site.name}, vi tu página y me interesan los departamentos de ${dev.bedrooms} recámaras ` +
-      `en ${dev.area}. ¿Me compartes precios y disponibilidad, y qué crédito me conviene?`
+    `Hola ${site.name}, vi tu página y me interesa el modelo *${model.name}*${recamaras} ` +
+      `en ${residencial.name}${residencial.area ? ` (${residencial.area})` : ""}. ` +
+      `¿Me compartes precios y disponibilidad, y qué crédito me conviene?`
   );
 }
+
+/** Mensaje a nivel residencial, cuando aún no eligió modelo. */
+export function waResidencialLink(residencial) {
+  return waLink(
+    `Hola ${site.name}, vi tu página y quiero información sobre ${residencial.name}` +
+      `${residencial.area ? ` en ${residencial.area}` : ""}. ` +
+      `¿Qué modelos tienes disponibles y en qué precios andan?`
+  );
+}
+
+
 
 /**
  * Mensaje del selector de financiamiento.

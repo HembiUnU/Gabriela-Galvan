@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { Hero } from "@/components/sections/Hero";
 import { TrustBar } from "@/components/sections/TrustBar";
-import { Developments } from "@/components/sections/Developments";
+import { Residenciales } from "@/components/sections/Residenciales";
 import { About } from "@/components/sections/About";
 import { Process } from "@/components/sections/Process";
 import { LeadForm } from "@/components/sections/LeadForm";
@@ -23,7 +23,7 @@ export default function App() {
       <main>
         <Hero />
         <TrustBar />
-        <Developments />
+        <Residenciales />
         <About />
         <Process />
         <LeadForm />

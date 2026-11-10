@@ -36,7 +36,7 @@ export function Header() {
       )}
     >
       <a
-        href="#desarrollos"
+        href="#residenciales"
         className="sr-only-focusable absolute left-4 top-4 z-10 rounded-pill bg-white px-4 py-2 text-sm font-semibold text-navy-900"
       >
         Saltar al contenido

@@ -21,6 +21,16 @@ export const disclaimer =
   "quedan sujetos a confirmación por escrito con la desarrolladora antes de " +
   "cualquier operación. Las imágenes pueden ser ilustrativas.";
 
+/*
+ * Canal para ejercer derechos ARCO. Si `site.email` no es una dirección
+ * válida, se ofrece solo WhatsApp: mejor una vía que funcione que dos
+ * donde una rebota.
+ */
+const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.email ?? "");
+const canalArco = emailValido
+  ? `escribiendo a ${site.email} o por WhatsApp al ${site.phone}`
+  : `escribiéndome por WhatsApp al ${site.phone}`;
+
 export const privacy = {
   title: "Aviso de privacidad simplificado",
   updated: "Agosto 2026",
@@ -33,7 +43,6 @@ export const privacy = {
       "Cuando el trámite lo requiera, los datos indispensables se comparten con " +
       "la desarrolladora y con la institución de crédito que tú elijas.",
     `Puedes solicitar el acceso, rectificación, cancelación u oposición al uso de ` +
-      `tus datos (derechos ARCO) escribiendo a ${site.email} o por WhatsApp al ` +
-      `${site.phone}. Atenderemos tu solicitud sin costo.`,
+      `tus datos (derechos ARCO) ${canalArco}. Atenderemos tu solicitud sin costo.`,
   ],
 };

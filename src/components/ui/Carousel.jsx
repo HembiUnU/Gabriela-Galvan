@@ -24,7 +24,17 @@ export function Carousel({ images = [], className, children }) {
   const dragged = useRef(false);
 
   const total = images.length;
-  if (total === 0) return null;
+
+  /* Galería aún sin fotos: se conserva la composición con el degradado de
+     marca en lugar de dejar un hueco. Sin src no hay petición ni 404. */
+  if (total === 0) {
+    return (
+      <div className={cn("relative overflow-hidden", className)}>
+        <Media src={undefined} alt="" className="h-full w-full" />
+        {children}
+      </div>
+    );
+  }
 
   const { photos, videos } = countMedia(images);
   const go = (delta) => setIndex((i) => (i + delta + total) % total);

@@ -46,7 +46,7 @@ export function Hero() {
               Quiero asesoría gratuita
             </Button>
 
-            <Button as="a" href="#desarrollos" size="lg" variant="outline-light">
+            <Button as="a" href="#residenciales" size="lg" variant="outline-light">
               Ver el departamento
               <ArrowDown className="size-4" />
             </Button>
