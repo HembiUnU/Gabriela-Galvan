@@ -42,8 +42,8 @@ export const site = {
 export const valueProp = {
   short: "Acompañamiento integral y asesoría gratuita en créditos",
   full:
-    "Te acompaño de principio a fin en la compra de tu departamento en Av. Huayacán: " +
-    "reviso tu crédito sin costo, te muestro el proyecto y te llevo hasta la escrituración.",
+    "Descubre departamentos y casas diseñados para tu estilo de vida, con opciones " +
+    "de financiamiento y asesoría personalizada hasta la entrega de tus llaves.",
 };
 
 /**

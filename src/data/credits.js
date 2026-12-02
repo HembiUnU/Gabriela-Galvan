@@ -62,7 +62,7 @@ export const credits = [
       "Enganche disponible",
       "Identificación oficial, CURP y comprobante de domicilio",
     ],
-    note: "Comparamos condiciones entre bancos antes de que te decidas por uno.",
+    note: "Comparo condiciones entre bancos antes de que te decidas por uno.",
     waAsk:
       "quiero asesoría para comprar con crédito bancario. ¿Me ayudas a revisar cuánto me prestan?",
   },

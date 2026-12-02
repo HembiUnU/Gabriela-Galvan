@@ -172,12 +172,12 @@ export const catalogo = [
     zone: "Cancún",
     area: "Av. 127 · corredor Huayacán",
     address: "Av. 127 #23, CP 77536, Cancún, Q.R.",
-    status: "preventa",
+    status: "disponible",
     blurb:
-      "Departamentos en preventa sobre el corredor de Huayacán, con casa club, alberca y más de diez amenidades.",
+      "Departamentos sobre el corredor de Huayacán, con alberca y más de diez amenidades en el conjunto.",
 
     amenities: [
-      "Alberca y casa club",
+      "Alberca",
       "Salón con zona de asadores",
       "Gimnasio al aire libre y calistenia",
       "Multicancha deportiva",
@@ -201,7 +201,7 @@ export const catalogo = [
 
     gallery: [
       { src: "/properties/vassari/conjunto/1-fachada-alberca.jpg", alt: "Fachada del conjunto frente a la alberca" },
-      { src: "/properties/vassari/conjunto/2-alberca-casa-club.jpg", alt: "Alberca y casa club" },
+      { src: "/properties/vassari/conjunto/2-alberca-area-comun.jpg", alt: "Alberca y área común" },
       { src: "/properties/vassari/conjunto/3-alberca.jpg", alt: "Alberca con camastros" },
       { src: "/properties/vassari/conjunto/4-acceso.jpg", alt: "Acceso principal al residencial" },
       { src: "/properties/vassari/conjunto/5-salon-asadores.jpg", alt: "Salón con zona de asadores" },
@@ -267,7 +267,7 @@ export const catalogo = [
     blurb:
       "Casas de dos y tres niveles con patio privado y terraza, en una privada de acceso controlado.",
 
-    amenities: [], // TODO: amenidades del conjunto
+    amenities: ["Casa club"], // TODO: completar amenidades del conjunto
 
     distances: [], // TODO: aeropuerto, zona hotelera, playas, plazas
 

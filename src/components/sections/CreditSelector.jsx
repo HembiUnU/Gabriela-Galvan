@@ -137,7 +137,7 @@ export function CreditSelector() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-400">
-            Los montos y las condiciones cambian según tu perfil. Lo revisamos
+            Los montos y las condiciones cambian según tu perfil. Lo reviso
             con tus datos reales, no con un promedio.
           </p>
           <Button

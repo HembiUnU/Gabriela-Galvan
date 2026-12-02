@@ -43,6 +43,6 @@ export const privacy = {
       "Cuando el trámite lo requiera, los datos indispensables se comparten con " +
       "la desarrolladora y con la institución de crédito que tú elijas.",
     `Puedes solicitar el acceso, rectificación, cancelación u oposición al uso de ` +
-      `tus datos (derechos ARCO) ${canalArco}. Atenderemos tu solicitud sin costo.`,
+      `tus datos (derechos ARCO) ${canalArco}. Atenderé tu solicitud sin costo.`,
   ],
 };

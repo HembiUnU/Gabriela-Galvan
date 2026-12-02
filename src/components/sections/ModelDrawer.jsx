@@ -243,7 +243,7 @@ export function ModelDrawer({ selection, onClose }) {
           Pedir información y precios
         </Button>
         <p className="mt-2.5 text-center text-xs text-ink-400">
-          Te daré respuesta rápida. Si después quieres visitarlo, lo agendamos
+          Te daré respuesta rápida. Si después quieres visitarlo, te lo agendo
           por ahí.
         </p>
       </div>

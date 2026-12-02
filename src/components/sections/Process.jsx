@@ -11,7 +11,7 @@ export function Process() {
         <SectionHeading
           dark
           align="center"
-          eyebrow="Cómo trabajamos"
+          eyebrow="Cómo trabajo"
           title="De la primera pregunta a las llaves en tu mano"
           lead="Cuatro pasos. Te digo qué pasa en cada uno y con qué sales, para que sepas siempre en qué punto vas."
         />

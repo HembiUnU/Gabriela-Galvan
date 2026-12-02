@@ -22,9 +22,8 @@ export function Hero() {
       <div className="shell flex min-h-[92dvh] flex-col justify-end pb-16 pt-28 sm:min-h-[88dvh] sm:pb-20 lg:pb-24 lg:pt-36">
         <div className="max-w-3xl animate-fade-up">
           <h1 className="text-hero text-white">
-            Tu departamento en{" "}
-            <span className="text-gold-400">Av. Huayacán</span>, sin perderte en
-            el proceso
+            Tu próximo hogar en{" "}
+            <span className="text-gold-400">Cancún</span> comienza aquí
           </h1>
 
           {/* Una sola promesa. Antes había dos párrafos compitiendo por la misma atención. */}
@@ -34,7 +33,7 @@ export function Hero() {
             <Button
               as="a"
               href={waLink(
-                `Hola ${site.name}, vi tu página y quiero información sobre los departamentos en ${site.zone}.`
+                `Hola ${site.name}, vi tu página y quiero información sobre las casas y departamentos en ${site.zone}.`
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -47,7 +46,7 @@ export function Hero() {
             </Button>
 
             <Button as="a" href="#residenciales" size="lg" variant="outline-light">
-              Ver el departamento
+              Ver los residenciales
               <ArrowDown className="size-4" />
             </Button>
           </div>
