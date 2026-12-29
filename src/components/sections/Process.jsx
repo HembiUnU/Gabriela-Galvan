@@ -6,14 +6,14 @@ import { CreditSelector } from "./CreditSelector";
 
 export function Process() {
   return (
-    <section id="asesoria" className="section bg-brand-gradient">
+    <section id="como-comprar" className="section bg-brand-gradient">
       <div className="shell">
         <SectionHeading
           dark
           align="center"
-          eyebrow="Cómo trabajo"
-          title="De la primera pregunta a las llaves en tu mano"
-          lead="Cuatro pasos. Te digo qué pasa en cada uno y con qué sales, para que sepas siempre en qué punto vas."
+          eyebrow="Cómo comprar"
+          title="De elegir tu auto a manejarlo, en cuatro pasos"
+          lead="Te digo qué pasa en cada paso y con qué sales, para que siempre sepas en qué punto vas."
         />
 
         {/* Línea de tiempo: vertical en móvil, horizontal en desktop */}
@@ -29,7 +29,7 @@ export function Process() {
               )}
 
               <div className="relative flex items-start gap-4 lg:block">
-                <span className="grid size-10 shrink-0 place-items-center rounded-pill bg-gold-400 font-display text-lg font-semibold text-navy-900">
+                <span className="grid size-10 shrink-0 place-items-center rounded-pill bg-gold-600 font-display text-lg font-semibold text-white">
                   {s.step}
                 </span>
 

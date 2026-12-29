@@ -1,90 +1,69 @@
 /**
- * Selector de créditos.
+ * Selector de formas de pago.
  *
- * Los cuatro esquemas confirmados con Gabriela (2026-08-23). Fonacot quedó
- * fuera: no lo maneja. La documentación pública del desarrollo sí lo listaba,
- * así que si algún día vuelve a aplicar hay que añadirlo aquí y en
- * data/site.js con el mismo id.
+ * Condiciones confirmadas por Gabriela (29-dic-2026): enganche desde 20%,
+ * plazos de 12 a 60 meses y precalificación en 15 minutos con INE,
+ * teléfono, correo y comprobante de domicilio; el comprobante de ingresos
+ * puede ser opcional.
  *
- * Los requisitos son condiciones generales y estables de cada institución.
- * Montos, puntajes y tasas cambian: por eso el CTA lleva a revisar el caso
- * concreto por WhatsApp en lugar de prometer cifras en la página.
+ * Tasas y mensualidades cambian según la institución y el perfil: por eso
+ * el CTA lleva a revisar el caso por WhatsApp en lugar de prometer cifras.
  */
 export const credits = [
   {
-    id: "infonavit",
-    enabled: true,
-    label: "Infonavit / Cofinavit",
-    tagline: "Si cotizas en el IMSS",
-    body:
-      "El más usado para una primera vivienda. Cofinavit combina tu crédito " +
-      "Infonavit con uno bancario cuando quieres alcanzar un monto mayor sin " +
-      "agotar tu subcuenta de vivienda.",
-    requirements: [
-      "Relación laboral vigente y cotizando ante el IMSS",
-      "Alcanzar los puntos que pide Infonavit (los consultas en Mi Cuenta Infonavit)",
-      "Saldo en tu subcuenta de vivienda",
-      "Identificación oficial y CURP",
-    ],
-    note: "Si tu pareja también cotiza, pueden unir créditos y subir el monto.",
-    waAsk:
-      "quiero asesoría para comprar con crédito Infonavit. ¿Me ayudas a revisar cuánto me prestan?",
-  },
-  {
-    id: "fovissste",
-    enabled: true,
-    label: "Fovissste",
-    tagline: "Si trabajas para el Estado",
-    body:
-      "Para trabajadores al servicio del Estado. La asignación depende del " +
-      "esquema vigente y de tu antigüedad cotizando ante el ISSSTE.",
-    requirements: [
-      "Cotizar ante el ISSSTE con la antigüedad mínima vigente",
-      "No tener un crédito Fovissste activo",
-      "Hoja de asignación o registro en el esquema en curso",
-      "Identificación oficial y CURP",
-    ],
-    note: "También existe el esquema conyugal con Infonavit si tu pareja cotiza al IMSS.",
-    waAsk:
-      "quiero asesoría para comprar con crédito Fovissste. ¿Me ayudas a revisar cuánto me prestan?",
-  },
-  {
     id: "bancario",
     enabled: true,
-    label: "Bancario",
-    tagline: "Si compruebas ingresos",
+    label: "Crédito bancario",
+    tagline: "Banorte · Scotiabank · Santander · BBVA · Afirme",
     body:
-      "Da más flexibilidad de monto y de plazo, y no depende de que cotices. " +
-      "A cambio pide enganche y un historial crediticio sano.",
+      "Financia tu auto con uno de los bancos con los que trabaja la agencia. " +
+      "Enganche desde 20% y plazos de 12 a 60 meses. Comparo las opciones " +
+      "para que elijas la que mejor te queda.",
     requirements: [
-      "Comprobación de ingresos (nómina, estados de cuenta o declaraciones)",
-      "Historial crediticio sin atrasos relevantes",
-      "Enganche disponible",
-      "Identificación oficial, CURP y comprobante de domicilio",
+      "INE vigente",
+      "Número de teléfono y correo electrónico",
+      "Comprobante de domicilio",
+      "Comprobante de ingresos (en algunos casos es opcional)",
     ],
-    note: "Comparo condiciones entre bancos antes de que te decidas por uno.",
+    note: "La precalificación toma unos 15 minutos y te dice con qué opciones cuentas.",
     waAsk:
-      "quiero asesoría para comprar con crédito bancario. ¿Me ayudas a revisar cuánto me prestan?",
+      "quiero comprar un auto con crédito bancario. ¿Me ayudas a precalificarme?",
   },
   {
-    id: "propios",
+    id: "financiera",
     enabled: true,
-    label: "Recursos propios",
-    tagline: "Contado o pago diferido",
+    label: "Financieras",
+    tagline: "Atria · CreditoGo · Rapidauto · Kuna",
     body:
-      "Pago de contado o en parcialidades durante la construcción. Es la vía más " +
-      "rápida y normalmente la que abre mejores condiciones comerciales.",
+      "Una alternativa al banco, con requisitos más flexibles. También desde " +
+      "20% de enganche y con plazos de 12 a 60 meses.",
     requirements: [
-      "Identificación oficial y CURP",
+      "INE vigente",
+      "Número de teléfono y correo electrónico",
       "Comprobante de domicilio",
-      "Origen de los recursos documentado",
-      "Nada más: sin buró, sin trámite ante institución",
+      "Comprobante de ingresos opcional",
     ],
-    note: "Pregúntame qué condiciones aplican hoy para pago de contado.",
-    /* Aquí no hay crédito ni préstamo: preguntar "cuánto me prestan" delata
-       que el mensaje está armado con plantilla. */
+    note: "Si el banco no es opción para ti, aquí suele haber camino.",
     waAsk:
-      "quiero comprar con recursos propios. ¿Me compartes precios y qué condiciones aplican para pago de contado?",
+      "quiero comprar un auto con financiera. ¿Me ayudas a precalificarme?",
+  },
+  {
+    id: "contado",
+    enabled: true,
+    label: "Contado",
+    tagline: "Sin trámite de crédito",
+    body:
+      "La vía más rápida: eliges tu auto, revisamos papeles y te lo llevas. " +
+      "Los precios son fijos, así que sabes desde el principio cuánto pagas.",
+    requirements: [
+      "INE vigente",
+      "Comprobante de domicilio",
+      "Nada más: sin buró y sin trámite ante una institución",
+    ],
+    note: "Pregúntame por la disponibilidad del auto que te interesa antes de venir.",
+    /* Aquí no hay crédito: preguntar "cuánto me prestan" delata la plantilla. */
+    waAsk:
+      "quiero comprar un auto de contado. ¿Qué autos tienes disponibles y cuándo puedo ir a verlos?",
   },
 ];
 

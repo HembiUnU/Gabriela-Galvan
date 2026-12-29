@@ -3,56 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b1b38" />
-    <link rel="icon" type="image/png" href="/Logo_Gabriela.png" />
-    <link rel="apple-touch-icon" href="/Logo_Gabriela.png" />
+    <meta name="theme-color" content="#121419" />
+    <link rel="icon" type="image/png" href="/marca/favicon.png" />
+    <link rel="apple-touch-icon" href="/marca/favicon.png" />
 
-    <title>Casas y departamentos en Cancún | Gabriela Galván, Asesora Inmobiliaria</title>
+    <title>Autos seminuevos en Cancún | Gabriela Galván, IM Motors</title>
     <meta
       name="description"
-      content="Casas y departamentos en Cancún, con asesoría sin costo en crédito Infonavit, Fovissste y bancario, de la primera visita a la entrega de tus llaves."
+      content="Autos seminuevos en Cancún con precio fijo, financiamiento desde 20% de enganche a 12–60 meses y garantía de hasta 2 años. Precalificación en 15 minutos."
     />
 
-    <!-- Open Graph / WhatsApp preview -->
+    <!-- Open Graph / vista previa en WhatsApp y Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:url" content="https://gabriela-galvan.vercel.app/" />
-    <meta property="og:site_name" content="Gabriela Galván · Asesora Inmobiliaria" />
-    <meta property="og:title" content="Casas y departamentos en Cancún | Gabriela Galván" />
-    <meta property="og:description" content="Asesoría sin costo en Infonavit, Fovissste y crédito bancario, hasta la entrega de tus llaves." />
+    <meta property="og:site_name" content="Gabriela Galván · Asesora automotriz en IM Motors" />
+    <meta property="og:title" content="Autos seminuevos en Cancún | Gabriela Galván" />
+    <meta property="og:description" content="Contado o financiado desde 20% de enganche. Garantía de hasta 2 años según el auto." />
     <meta property="og:image" content="https://gabriela-galvan.vercel.app/og/portada.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Gabriela Galván, asesora inmobiliaria en Cancún" />
+    <meta property="og:image:alt" content="Gabriela Galván, asesora automotriz en IM Motors, Cancún" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Tipografías: preconnect evita ~300ms de latencia en móvil -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <!-- Datos estructurados: mejora el panel local en Google. TODO: completar la dirección de calle. -->
+    <!-- Datos estructurados: ayudan a Google a mostrar dirección y horario. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "RealEstateAgent",
+        "@type": "Person",
         "name": "Gabriela Galván Rodríguez",
+        "jobTitle": "Asesora automotriz",
         "url": "https://gabriela-galvan.vercel.app/",
         "image": "https://gabriela-galvan.vercel.app/og/portada.jpg",
-        "jobTitle": "Asesora Inmobiliaria Profesional",
-        "telephone": "+529986572720",
-        "areaServed": "Cancún, Quintana Roo",
-        "worksFor": { "@type": "Organization", "name": "Ruba" },
-        "address": { "@type": "PostalAddress", "addressLocality": "Cancún", "addressRegion": "Quintana Roo", "addressCountry": "MX" },
+        "telephone": "+529986180213",
         "knowsLanguage": ["es-MX"],
-        "priceRange": "$$"
+        "worksFor": {
+          "@type": "AutoDealer",
+          "name": "IM Motors Cobá",
+          "telephone": "+529986180213",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Plaza Las Avenidas, Av. Cobá, SM 35, Mz 02, Lt 01",
+            "addressLocality": "Cancún",
+            "addressRegion": "Quintana Roo",
+            "postalCode": "77505",
+            "addressCountry": "MX"
+          },
+          "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "20:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "18:30" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "17:00" }
+          ]
+        }
       }
     </script>
   </body>

@@ -44,15 +44,16 @@ export function CreditSelector() {
   }
 
   return (
-    <Reveal className="mt-20 overflow-hidden rounded-panel bg-white shadow-panel">
+    <Reveal
+      id="financiamiento"
+      className="mt-20 scroll-mt-28 overflow-hidden rounded-panel bg-white shadow-panel"
+    >
       <div className="border-b border-hairline p-6 sm:p-8">
         <p className="eyebrow">Financiamiento</p>
-        <h3 className="mt-3 text-title text-navy-900">
-          ¿Con qué crédito vas a comprar?
-        </h3>
+        <h3 className="mt-3 text-title text-navy-900">¿Cómo quieres pagar tu auto?</h3>
         <p className="mt-3 max-w-content text-ink-500">
-          Elige el tuyo y te digo qué necesitas tener listo. Si no sabes cuál te
-          conviene, esa es justo la conversación que quiero tener contigo.
+          Enganche desde 20% y plazos de 12 a 60 meses con bancos y financieras.
+          Elige una opción y te digo qué necesitas tener listo.
         </p>
       </div>
 
@@ -86,7 +87,7 @@ export function CreditSelector() {
               <span
                 className={cn(
                   "absolute inset-x-3 bottom-0 h-0.5 rounded-pill transition-opacity duration-200",
-                  selected ? "bg-gold-400 opacity-100" : "opacity-0"
+                  selected ? "bg-gold-500 opacity-100" : "opacity-0"
                 )}
                 aria-hidden="true"
               />
@@ -137,8 +138,8 @@ export function CreditSelector() {
 
         <div className="mt-8 flex flex-col gap-3 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-ink-400">
-            Los montos y las condiciones cambian según tu perfil. Lo reviso
-            con tus datos reales, no con un promedio.
+            Tasa y mensualidad cambian según la institución y tu perfil. Lo
+            reviso con tus datos reales, no con un promedio.
           </p>
           <Button
             as="a"
@@ -151,7 +152,7 @@ export function CreditSelector() {
             onClick={() => track("cta_whatsapp", { source: "credits", scheme: current.id })}
           >
             <WhatsAppIcon className="size-5" />
-            Revisar mi precalificación
+            {current.id === "contado" ? "Preguntar disponibilidad" : "Precalificarme"}
           </Button>
         </div>
       </div>

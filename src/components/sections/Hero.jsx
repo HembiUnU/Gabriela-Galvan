@@ -2,67 +2,78 @@ import { ArrowDown, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Media } from "@/components/ui/Media";
-import { site, valueProp, creditSchemes } from "@/data/site";
+import { site, valueProp, lenders } from "@/data/site";
+import { autos } from "@/data/autos";
+import { formatMXN } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
+
+const minPrice = Math.min(...autos.map((a) => a.price));
 
 export function Hero() {
   return (
     <section id="inicio" className="relative isolate overflow-hidden bg-navy-950">
-      {/* Fotografía de fondo; si aún no existe, el degradado de marca sostiene la composición */}
       <Media
-        src="/properties/hero.jpg"
+        src="/marca/hero.jpg"
         alt=""
+        priority
         className="absolute inset-0 -z-10"
-        imgClassName="object-cover"
+        imgClassName="object-cover object-[70%_center]"
       />
-      <div className="absolute inset-0 -z-10 bg-brand-gradient opacity-90" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-brand-gradient opacity-85" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 scrim-bottom" aria-hidden="true" />
 
       <div className="shell flex min-h-[92dvh] flex-col justify-end pb-16 pt-28 sm:min-h-[88dvh] sm:pb-20 lg:pb-24 lg:pt-36">
         <div className="max-w-3xl animate-fade-up">
-          <h1 className="text-hero text-white">
-            Tu próximo hogar en{" "}
-            <span className="text-gold-400">Cancún</span> comienza aquí
+          <img
+            src={site.employerLogoOnDark}
+            alt={site.employer}
+            width={261}
+            height={107}
+            className="h-14 w-auto sm:h-16"
+          />
+
+          <h1 className="mt-8 text-hero text-white">
+            Estrena tu próximo auto en{" "}
+            <span className="text-gold-400">Cancún</span>
           </h1>
 
-          {/* Una sola promesa. Antes había dos párrafos compitiendo por la misma atención. */}
           <p className="mt-7 max-w-2xl text-lead text-navy-100">{valueProp.full}</p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button as="a" href="#autos" size="lg" variant="gold">
+              Ver autos disponibles
+              <ArrowDown className="size-4" />
+            </Button>
+
             <Button
               as="a"
               href={waLink(
-                `Hola ${site.name}, vi tu página y quiero información sobre las casas y departamentos en ${site.zone}.`
+                `Hola ${site.name}, vi tu página y quiero que me ayudes a encontrar un auto. ¿Me puedes precalificar?`
               )}
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
-              variant="action"
+              variant="outline-light"
               onClick={() => track("cta_whatsapp", { source: "hero" })}
             >
               <WhatsAppIcon className="size-5" />
-              Quiero asesoría gratuita
-            </Button>
-
-            <Button as="a" href="#residenciales" size="lg" variant="outline-light">
-              Ver los residenciales
-              <ArrowDown className="size-4" />
+              Precalifícame por WhatsApp
             </Button>
           </div>
 
-          <p className="mt-6 flex items-center gap-2 text-sm text-navy-200">
+          <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-navy-200">
             <ShieldCheck className="size-4 shrink-0 text-gold-400" />
-            {site.affiliation} · Sin costo para ti · Respuesta rápida
+            {autos.length} autos desde {formatMXN(minPrice)} · {site.affiliation}
           </p>
 
-          <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/12 pt-6">
+          <ul className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/12 pt-6">
             <li className="text-eyebrow font-semibold uppercase text-navy-300">
-              Créditos que gestiono
+              Financiamiento con
             </li>
-            {creditSchemes.map((c) => (
-              <li key={c.id} className="text-sm font-semibold text-white/90">
-                {c.label}
+            {lenders.map((l) => (
+              <li key={l} className="text-sm font-semibold text-white/85">
+                {l}
               </li>
             ))}
           </ul>

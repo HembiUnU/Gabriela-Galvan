@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { formatMXN } from "@/lib/format";
 
 /**
  * wa.me exige el número en formato internacional sin '+', espacios ni guiones.
@@ -21,7 +22,7 @@ export function formatPhone(raw = site.whatsapp) {
 }
 
 export const defaultMessage =
-  `Hola ${site.name}, vi tu página y quiero información sobre los departamentos en Av. Huayacán.`;
+  `Hola ${site.name}, vi tu página y quiero información sobre los autos seminuevos que tienes en ${site.employer}.`;
 
 /** Construye la URL de WhatsApp con el mensaje precargado. */
 export function waLink(message = defaultMessage) {
@@ -29,41 +30,28 @@ export function waLink(message = defaultMessage) {
 }
 
 /**
- * Mensaje de un modelo concreto dentro de un residencial.
+ * Mensaje de un auto concreto.
  *
- * Nombrar residencial y modelo sube la tasa de respuesta: Gabriela abre el
- * chat sabiendo exactamente qué unidad se está preguntando, sin tener que
- * averiguarlo. No cita precio a propósito: no hay lista publicada.
+ * Nombrar auto, año y precio sube la tasa de respuesta: Gabriela abre el
+ * chat sabiendo exactamente por cuál le preguntan, sin tener que averiguarlo.
  */
-export function waModelLink(residencial, model) {
-  // Sin ficha técnica cargada, el mensaje omite las recámaras en vez de
-  // decir "de null recámaras".
-  const recamaras =
-    model.bedrooms != null ? ` de ${model.bedrooms} recámaras` : "";
+export function waAutoLink(auto, intent = "info") {
+  const nombre = `*${auto.title} ${auto.year}*`;
+  const precio = auto.price != null ? ` de ${formatMXN(auto.price)}` : "";
+  const asks = {
+    info: "¿Sigue disponible? Me gustaría más información.",
+    prueba: "¿Me ayudas a agendar una prueba de manejo?",
+    credito: "Quiero saber cuánto quedaría de enganche y mensualidad con financiamiento.",
+  };
   return waLink(
-    `Hola ${site.name}, vi tu página y me interesa el modelo *${model.name}*${recamaras} ` +
-      `en ${residencial.name}${residencial.area ? ` (${residencial.area})` : ""}. ` +
-      `¿Me compartes precios y disponibilidad, y qué crédito me conviene?`
+    `Hola ${site.name}, vi en tu página el ${nombre}${precio}. ${asks[intent] ?? asks.info}`
   );
 }
-
-/** Mensaje a nivel residencial, cuando aún no eligió modelo. */
-export function waResidencialLink(residencial) {
-  return waLink(
-    `Hola ${site.name}, vi tu página y quiero información sobre ${residencial.name}` +
-      `${residencial.area ? ` en ${residencial.area}` : ""}. ` +
-      `¿Qué modelos tienes disponibles y en qué precios andan?`
-  );
-}
-
-
 
 /**
  * Mensaje del selector de financiamiento.
- *
  * Cada esquema trae su propia frase en `waAsk` (data/credits.js) porque no
- * todos son crédito: quien paga de contado no pide prestado, y un mensaje
- * que le hable de préstamos delata que está armado con plantilla.
+ * todos son crédito: quien paga de contado no pide prestado.
  */
 export function waCreditLink(credit) {
   const ask =

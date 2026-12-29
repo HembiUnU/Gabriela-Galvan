@@ -1,4 +1,4 @@
-import { Wallet, Handshake, FileCheck2, Clock, Quote } from "lucide-react";
+import { Wallet, FileCheck2, Tag, ShieldCheck, Quote } from "lucide-react";
 import { Media } from "@/components/ui/Media";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,9 +10,9 @@ import { track } from "@/lib/analytics";
 
 const icons = {
   wallet: Wallet,
-  handshake: Handshake,
   "file-check": FileCheck2,
-  clock: Clock,
+  tag: Tag,
+  shield: ShieldCheck,
 };
 
 export function About() {
@@ -28,18 +28,25 @@ export function About() {
                 alt={about.photoAlt}
                 className="aspect-4/5 w-full rounded-panel shadow-panel"
                 imgClassName="object-cover object-top"
-                priority
               />
-              {/* Filete dorado que enmarca sin competir con la foto */}
               <div
-                className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-panel border border-gold-400/40"
+                className="pointer-events-none absolute -bottom-3 -right-3 -z-10 h-full w-full rounded-panel border border-gold-500/40"
                 aria-hidden="true"
               />
-              <div className="absolute inset-x-4 bottom-4 rounded-card bg-navy-950/80 px-4 py-3 backdrop-blur-sm">
-                <p className="font-display text-base font-semibold text-white">
-                  {site.fullName}
-                </p>
-                <p className="text-xs text-gold-400">{site.affiliation}</p>
+              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-card bg-navy-950/85 px-4 py-3 backdrop-blur-sm">
+                <div>
+                  <p className="font-display text-base font-semibold text-white">
+                    {site.fullName}
+                  </p>
+                  <p className="text-xs text-gold-400">{site.affiliation}</p>
+                </div>
+                <img
+                  src={site.employerLogoOnDark}
+                  alt=""
+                  width={261}
+                  height={107}
+                  className="h-8 w-auto shrink-0"
+                />
               </div>
             </div>
           </Reveal>
@@ -56,15 +63,12 @@ export function About() {
                 </p>
               ))}
 
-              <blockquote className="mt-8 border-l-2 border-gold-400 pl-5">
+              <blockquote className="mt-8 border-l-2 border-gold-500 pl-5">
                 <Quote className="size-5 text-gold-700" aria-hidden="true" />
-                <p className="mt-2 font-display text-title text-navy-900">
-                  Sin letras chiquitas ni costos ocultos.
-                </p>
+                <p className="mt-2 font-display text-title text-navy-900">{about.quote}</p>
               </blockquote>
             </Reveal>
 
-            {/* Los cuatro compromisos: promesas que ella controla y puede cumplir */}
             <Reveal delay={120} className="mt-10">
               <h3 className="sr-only">Mis compromisos contigo</h3>
               <ul className="grid gap-4 sm:grid-cols-2">
@@ -79,9 +83,7 @@ export function About() {
                         <Icon className="size-5 text-gold-400" strokeWidth={1.75} />
                       </span>
                       <p className="mt-4 font-semibold text-navy-900">{c.title}</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-ink-500">
-                        {c.body}
-                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-500">{c.body}</p>
                     </li>
                   );
                 })}
@@ -92,7 +94,7 @@ export function About() {
               <Button
                 as="a"
                 href={waLink(
-                  `Hola ${site.name}, leí tu página y quiero platicar contigo sobre comprar departamento.`
+                  `Hola ${site.name}, leí tu página y quiero platicar contigo sobre comprar un auto.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -102,7 +104,7 @@ export function About() {
                 onClick={() => track("cta_whatsapp", { source: "about" })}
               >
                 <WhatsAppIcon className="size-5" />
-                Quiero conocer las opciones
+                Platiquemos de tu próximo auto
               </Button>
             </Reveal>
           </div>

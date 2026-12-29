@@ -16,14 +16,21 @@ export function Footer() {
       <div className="shell py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <p className="font-display text-lg font-semibold text-white">
+            <img
+              src={site.employerLogoOnDark}
+              alt={site.employer}
+              width={261}
+              height={107}
+              className="h-12 w-auto"
+            />
+            <p className="mt-5 font-display text-lg font-semibold text-white">
               {site.fullName}
             </p>
             <p className="mt-1 text-eyebrow font-semibold uppercase text-gold-400">
               {site.role}
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">
-              {site.affiliation}. Departamentos en {site.zone}.
+              {site.affiliation}. Autos seminuevos en {site.zone}, de contado o financiados.
             </p>
 
             {site.social.facebook && (
@@ -70,8 +77,21 @@ export function Footer() {
                   {formatPhone()}
                 </a>
               </li>
-              <li>{site.hours}</li>
-              <li>{site.zoneLong}</li>
+              {site.schedule.map((s) => (
+                <li key={s.days} className="tnum">
+                  {s.days}: {s.time}
+                </li>
+              ))}
+              <li>
+                <a
+                  href={site.location.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hocus:text-gold-400"
+                >
+                  {site.location.name} · {site.location.street}, {site.location.city}
+                </a>
+              </li>
             </ul>
           </div>
 

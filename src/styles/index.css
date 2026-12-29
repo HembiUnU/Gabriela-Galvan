@@ -82,9 +82,10 @@
     @apply text-eyebrow font-semibold uppercase text-gold-400;
   }
 
-  /* Filete decorativo dorado: color plano, sin desvanecido ----- */
+  /* Filete de marca: rojo y azul, como las alas del logo -------- */
   .rule-gold {
-    @apply h-px w-16 bg-gold-400;
+    @apply h-0.5 w-16 rounded-pill;
+    background-image: linear-gradient(90deg, var(--color-gold-500) 0 60%, var(--color-blue-600) 60% 100%);
   }
 
   /* Placeholder de carga para tarjetas de propiedad ------------ */
@@ -104,7 +105,8 @@
   /* Degradado de marca para héroes y bloques oscuros ----------- */
   .bg-brand-gradient {
     background-image:
-      radial-gradient(120% 90% at 85% 0%, var(--color-navy-700) 0%, transparent 55%),
+      radial-gradient(110% 80% at 88% 0%, rgb(11 77 184 / 0.28) 0%, transparent 55%),
+      radial-gradient(80% 60% at 0% 100%, rgb(200 16 46 / 0.16) 0%, transparent 60%),
       linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-navy-950) 100%);
   }
 
@@ -112,8 +114,8 @@
   .scrim-bottom {
     background-image: linear-gradient(
       to top,
-      rgb(6 18 42 / 0.88) 0%,
-      rgb(6 18 42 / 0.55) 35%,
+      rgb(10 11 14 / 0.88) 0%,
+      rgb(10 11 14 / 0.55) 35%,
       transparent 75%
     );
   }

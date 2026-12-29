@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { site } from "@/data/site";
 import {
-  creditOptions,
+  autoOptions,
+  paymentOptions,
   budgetOptions,
   scheduleOptions,
   labelOf,
@@ -12,7 +13,8 @@ import { track } from "@/lib/analytics";
 const empty = {
   nombre: "",
   whatsapp: "",
-  credito: "",
+  auto: "",
+  pago: "",
   presupuesto: "",
   horario: "",
   consent: false,
@@ -29,7 +31,8 @@ function validate(values) {
   } else if (digits.length > 13) {
     errors.whatsapp = "Revisa el número, tiene dígitos de más.";
   }
-  if (!values.credito) errors.credito = "Elige una opción. Si no sabes, marca “Todavía no lo sé”.";
+  if (!values.auto) errors.auto = "Elige un auto. Si aún no decides, marca la última opción.";
+  if (!values.pago) errors.pago = "Elige una opción. Si no sabes, marca “Todavía no lo sé”.";
   if (!values.horario) errors.horario = "Dime cuándo te acomoda que te contacte.";
   if (!values.consent) errors.consent = "Necesito tu autorización para poder contactarte.";
   return errors;
@@ -38,11 +41,12 @@ function validate(values) {
 /** Arma el mensaje que Gabriela recibe: ordenado y listo para responder. */
 function buildMessage(v) {
   return [
-    `Hola ${site.name}, quiero información sobre los departamentos en ${site.zone}.`,
+    `Hola ${site.name}, vi tu página y quiero información sobre un auto.`,
     "",
     `*Nombre:* ${v.nombre.trim()}`,
     `*Número de celular:* ${v.whatsapp.trim()}`,
-    `*Crédito:* ${labelOf(creditOptions, v.credito)}`,
+    `*Auto de interés:* ${labelOf(autoOptions, v.auto)}`,
+    `*Forma de pago:* ${labelOf(paymentOptions, v.pago)}`,
     v.presupuesto ? `*Presupuesto:* ${labelOf(budgetOptions, v.presupuesto)}` : null,
     `*Mejor horario:* ${labelOf(scheduleOptions, v.horario)}`,
   ]
@@ -74,7 +78,8 @@ export function useLeadForm() {
 
     const url = waLink(buildMessage(values));
     track("lead_submit", {
-      credito: values.credito,
+      auto: values.auto,
+      pago: values.pago,
       presupuesto: values.presupuesto || "sin-definir",
       horario: values.horario,
     });

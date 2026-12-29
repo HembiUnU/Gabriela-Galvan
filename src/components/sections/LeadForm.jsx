@@ -1,12 +1,13 @@
-import { CheckCircle2, ExternalLink, ShieldCheck } from "lucide-react";
+import { CheckCircle2, ExternalLink, ShieldCheck, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLeadForm } from "@/hooks/useLeadForm";
-import { creditOptions, budgetOptions, scheduleOptions } from "@/data/leadForm";
+import { autoOptions, paymentOptions, budgetOptions, scheduleOptions } from "@/data/leadForm";
 import { site } from "@/data/site";
 import { formatPhone } from "@/lib/whatsapp";
+import { track } from "@/lib/analytics";
 
 export function LeadForm() {
   const { values, errors, sent, setField, onSubmit, reset } = useLeadForm();
@@ -22,22 +23,47 @@ export function LeadForm() {
             </h2>
             <div className="rule-gold mt-5" aria-hidden="true" />
             <p className="mt-5 text-lead text-ink-500">
-              Son cuatro datos. Con eso llego a la conversación sabiendo qué
+              Son pocos datos. Con eso llego a la conversación sabiendo qué
               mostrarte, en lugar de hacerte repetir todo desde cero.
             </p>
 
-            <dl className="mt-8 space-y-4 text-sm">
+            <dl className="mt-8 space-y-5 text-sm">
               <div>
                 <dt className="font-semibold text-navy-900">WhatsApp</dt>
                 <dd className="tnum text-ink-500">{formatPhone()}</dd>
               </div>
               <div>
-                <dt className="font-semibold text-navy-900">Horario</dt>
-                <dd className="text-ink-500">{site.hours}</dd>
+                <dt className="flex items-center gap-1.5 font-semibold text-navy-900">
+                  <MapPin className="size-4 text-gold-700" aria-hidden="true" />
+                  {site.location.name}
+                </dt>
+                <dd className="mt-1 text-ink-500">
+                  {site.location.street}, {site.location.city} {site.location.zip}
+                </dd>
+                <dd className="mt-2">
+                  <a
+                    href={site.location.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track("open_map", { source: "contacto" })}
+                    className="inline-flex items-center gap-1.5 font-semibold text-blue-600 underline underline-offset-2 hocus:text-blue-700"
+                  >
+                    Cómo llegar en Google Maps
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </a>
+                </dd>
               </div>
               <div>
-                <dt className="font-semibold text-navy-900">Zona</dt>
-                <dd className="text-ink-500">{site.zoneLong}</dd>
+                <dt className="flex items-center gap-1.5 font-semibold text-navy-900">
+                  <Clock className="size-4 text-gold-700" aria-hidden="true" />
+                  Horario de la agencia
+                </dt>
+                {site.schedule.map((s) => (
+                  <dd key={s.days} className="tnum mt-1 flex justify-between gap-4 text-ink-500 sm:max-w-xs">
+                    <span>{s.days}</span>
+                    <span>{s.time}</span>
+                  </dd>
+                ))}
               </div>
             </dl>
 
@@ -128,19 +154,38 @@ export function LeadForm() {
                     </Field>
 
                     <Field
-                      label="¿Con qué crédito comprarías?"
+                      label="¿Qué auto te interesa?"
                       required
-                      error={errors.credito}
+                      error={errors.auto}
+                      className="sm:col-span-2"
                     >
                       {(props) => (
                         <select
                           {...props}
-                          name="credito"
-                          value={values.credito}
-                          onChange={(e) => setField("credito", e.target.value)}
+                          name="auto"
+                          value={values.auto}
+                          onChange={(e) => setField("auto", e.target.value)}
+                        >
+                          <option value="">Elige un auto</option>
+                          {autoOptions.map((o) => (
+                            <option key={o.value} value={o.value}>
+                              {o.label}
+                            </option>
+                          ))}
+                        </select>
+                      )}
+                    </Field>
+
+                    <Field label="¿Cómo lo pagarías?" required error={errors.pago}>
+                      {(props) => (
+                        <select
+                          {...props}
+                          name="pago"
+                          value={values.pago}
+                          onChange={(e) => setField("pago", e.target.value)}
                         >
                           <option value="">Elige una opción</option>
-                          {creditOptions.map((o) => (
+                          {paymentOptions.map((o) => (
                             <option key={o.value} value={o.value}>
                               {o.label}
                             </option>

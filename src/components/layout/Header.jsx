@@ -36,7 +36,7 @@ export function Header() {
       )}
     >
       <a
-        href="#residenciales"
+        href="#autos"
         className="sr-only-focusable absolute left-4 top-4 z-10 rounded-pill bg-white px-4 py-2 text-sm font-semibold text-navy-900"
       >
         Saltar al contenido
@@ -44,16 +44,14 @@ export function Header() {
 
       <div className="shell flex h-18 items-center justify-between gap-6">
         <a href="#inicio" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
-          {/* alt vacío a propósito: el nombre va escrito al lado y un lector
-              de pantalla no debe anunciarlo dos veces. */}
           <img
-            src="/Logo_Gabriela.png"
-            alt=""
-            width={40}
-            height={40}
-            className="size-9 shrink-0 rounded-xl ring-1 ring-white/10 transition-transform duration-300 ease-out-soft group-hover:scale-105 sm:size-10"
+            src={site.employerLogoOnDark}
+            alt={site.employer}
+            width={261}
+            height={107}
+            className="h-8 w-auto shrink-0 transition-transform duration-300 ease-out-soft group-hover:scale-105 sm:h-9"
           />
-          <span className="leading-tight">
+          <span className="border-l border-white/15 pl-2.5 leading-tight sm:pl-3">
             <span className="block font-display text-base font-semibold text-white sm:text-lg">
               {site.name}
             </span>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Home, VideoOff } from "lucide-react";
+import { CarFront, VideoOff } from "lucide-react";
 import { isVideo } from "@/lib/media";
 import { cn } from "@/lib/cn";
 
@@ -92,7 +92,7 @@ export function Media({
           {playing ? (
             <VideoOff className="size-10 text-white/25" strokeWidth={1.25} />
           ) : (
-            <Home className="size-10 text-white/25" strokeWidth={1.25} />
+            <CarFront className="size-10 text-white/25" strokeWidth={1.25} />
           )}
         </div>
       )}

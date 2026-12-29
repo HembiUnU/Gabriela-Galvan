@@ -1,49 +1,56 @@
 /**
  * Contenido de la sección #sobre-mi.
- * Es el bloque que carga el peso de la conversión: sin marca prestada ni
- * trayectoria larga, la razón para escribirle es ella.
+ * La presentación es el texto que mandó Gabriela (29-dic-2026), sin cambios
+ * salvo quitar los emojis.
  */
 export const about = {
   photo: "/new_gab.jpeg",
-  photoAlt: "Gabriela Galván Rodríguez, asesora inmobiliaria en Cancún",
+  photoAlt: "Gabriela Galván Rodríguez, asesora automotriz en IM Motors, Cancún",
 
-  headline: "Te acompaño de inicio a fin",
+  headline: "Tu asesora automotriz de confianza",
 
-  /* TODO: revisar con Gabriela. Debe sonar a ella, no a agencia. */
   bio: [
-    "Soy Gabriela Galván Rodríguez, asesora de ventas en Cancún. Mi trabajo no " +
-      "es venderte un departamento: es que entiendas exactamente qué estás " +
-      "comprando, con cuánto te alcanza y qué sigue después de firmar.",
-    "Comprar casa por primera vez da nervios, y con razón. Por eso trabajo con " +
-      "una regla simple: nada de letras chiquitas ni costos ocultos. Si algo no " +
-      "te conviene, te lo digo aunque signifique que no cierre la venta.",
+    "Soy Gabriela Galván, tu asesora automotriz de confianza. Mi pasión es " +
+      "ayudarte a cumplir el sueño de estrenar un auto, brindándote una " +
+      "atención cercana, honesta y profesional, con planes de financiamiento " +
+      "que se adapten a tus necesidades y presupuesto.",
   ],
 
-  /** Los cuatro compromisos. Son promesas de servicio, no credenciales. */
+  quote: "Más que vender autos, me apasiona impulsar sueños y acompañarte hacia nuevas oportunidades.",
+
+  /** Compromisos: cada uno sale de algo que Gabriela confirmó. */
   commitments: [
     {
-      id: "directo",
-      icon: "handshake",
-      title: "Trato directo, sin intermediarios",
-      body:
-        "Trabajo directamente con la desarrolladora. La información que te doy " +
-        "es la de origen, no una versión de tercera mano.",
-    },
-    {
-      id: "creditos",
+      id: "precalificacion",
       icon: "file-check",
-      title: "Gestión integral de tu crédito",
+      title: "Precalificación en 15 minutos",
       body:
-        "Reviso tu precalificación, te digo con cuánto cuentas realmente y armo " +
-        "el expediente contigo. Sin cobrarte por el trámite.",
+        "Con tu INE, teléfono, correo y comprobante de domicilio te digo qué " +
+        "opciones de financiamiento tienes. El comprobante de ingresos puede ser opcional.",
     },
     {
-      id: "respuesta",
-      icon: "clock",
-      title: "Respuesta rápida",
+      id: "precio",
+      icon: "tag",
+      title: "Precios fijos, sin sorpresas",
       body:
-        "Contesto en cualquier horario del día. Si estoy en una visita, te " +
-        "aviso a qué hora te marco.",
+        "El precio que ves es el precio. Te explico enganche, plazo y " +
+        "mensualidad antes de que firmes nada.",
+    },
+    {
+      id: "garantia",
+      icon: "shield",
+      title: "Garantía de hasta 2 años",
+      body:
+        "Según el auto, tu compra puede incluir hasta 2 años de garantía. " +
+        "Te digo exactamente cuál aplica al que te interesa.",
+    },
+    {
+      id: "financieras",
+      icon: "wallet",
+      title: "9 opciones para financiar",
+      body:
+        "Banorte, Scotiabank, Santander, BBVA, Afirme y financieras como Atria, " +
+        "CreditoGo, Rapidauto y Kuna.",
     },
   ],
 };

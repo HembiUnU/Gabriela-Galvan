@@ -28,9 +28,9 @@ export const testimonials = [
     id: "t1",
     published: false,
     quote:
-      "Era mi primera casa y no entendía nada del crédito. Me explicó todo sin prisa y me dijo qué me convenía, no lo que le convenía a ella.",
+      "Era mi primer auto y no entendía nada del financiamiento. Me explicó todo sin prisa y me dijo qué me convenía, no lo que le convenía a ella.",
     author: "Nombre A.",
-    context: "Compró con Infonavit · Cancún",
+    context: "Compró con financiamiento · Cancún",
     photo: null,
   },
   {
@@ -46,9 +46,9 @@ export const testimonials = [
     id: "t3",
     published: false,
     quote:
-      "Me acompañó a la notaría y revisó la escritura conmigo antes de firmar. No tenía por qué hacerlo y lo hizo.",
+      "Revisó el contrato y la garantía conmigo antes de firmar. No tenía por qué hacerlo y lo hizo.",
     author: "Nombre C.",
-    context: "Compró con Fovissste · Cancún",
+    context: "Compró de contado · Cancún",
     photo: null,
   },
 ];

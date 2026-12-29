@@ -11,7 +11,7 @@ const variants = {
   action:
     "bg-action text-white shadow-cta hover:bg-emerald-700 active:bg-emerald-800",
   gold:
-    "bg-gold-400 text-navy-900 shadow-gold hover:bg-gold-300 active:bg-gold-500",
+    "bg-gold-600 text-white shadow-gold hover:bg-gold-700 active:bg-gold-800",
   outline:
     "border border-navy-900/15 bg-white text-navy-900 hover:border-navy-900/35 hover:bg-navy-50",
   "outline-light":
