@@ -4,13 +4,17 @@ import { Field } from "@/components/ui/Field";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { useLeadForm } from "@/hooks/useLeadForm";
-import { autoOptions, paymentOptions, budgetOptions, scheduleOptions } from "@/data/leadForm";
+import { useMemo } from "react";
+import { buildAutoOptions, paymentOptions, budgetOptions, scheduleOptions } from "@/data/leadForm";
+import { useAutos } from "@/context/AutosContext";
 import { site } from "@/data/site";
 import { formatPhone } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 
 export function LeadForm() {
-  const { values, errors, sent, setField, onSubmit, reset } = useLeadForm();
+  const { autos } = useAutos();
+  const autoOptions = useMemo(() => buildAutoOptions(autos), [autos]);
+  const { values, errors, sent, setField, onSubmit, reset } = useLeadForm(autoOptions);
 
   return (
     <section id="contacto" className="section bg-surface-alt">

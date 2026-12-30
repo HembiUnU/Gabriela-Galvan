@@ -3,7 +3,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { AutoCard } from "./AutoCard";
 import { AutoDrawer } from "./AutoDrawer";
-import { autos, activeTypes } from "@/data/autos";
+import { activeTypesOf } from "@/data/autos";
+import { useAutos } from "@/context/AutosContext";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
@@ -15,6 +16,7 @@ const sorts = [
 ];
 
 export function Inventario() {
+  const { status, autos } = useAutos();
   const [type, setType] = useState("todos");
   const [sort, setSort] = useState("recomendados");
   const [selected, setSelected] = useState(null);
@@ -27,7 +29,7 @@ export function Inventario() {
       "anio-desc": (a, b) => b.year - a.year || a.price - b.price,
     }[sort];
     return by ? [...list].sort(by) : list;
-  }, [type, sort]);
+  }, [autos, type, sort]);
 
   function open(auto) {
     setSelected(auto);
@@ -39,7 +41,7 @@ export function Inventario() {
     track("filter_type", { type: t });
   }
 
-  const chips = [{ id: "todos", label: `Todos (${autos.length})` }, ...activeTypes];
+  const chips = [{ id: "todos", label: `Todos (${autos.length})` }, ...activeTypesOf(autos)];
 
   return (
     <section id="autos" className="section bg-surface">
@@ -86,7 +88,17 @@ export function Inventario() {
           </label>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-busy={status !== "ready"}>
+          {status !== "ready" &&
+            [0, 1, 2].map((i) => (
+              <div key={i} className="overflow-hidden rounded-card bg-white shadow-card" aria-hidden="true">
+                <div className="aspect-4/3 animate-pulse bg-navy-50" />
+                <div className="space-y-3 p-6">
+                  <div className="h-5 w-2/3 animate-pulse rounded bg-navy-50" />
+                  <div className="h-4 w-1/2 animate-pulse rounded bg-navy-50" />
+                </div>
+              </div>
+            ))}
           {visible.map((auto, i) => (
             <Reveal key={auto.id} delay={Math.min(i % 3, 2) * 90} className="h-full">
               <AutoCard auto={auto} onOpen={open} />
@@ -94,7 +106,7 @@ export function Inventario() {
           ))}
         </div>
 
-        {visible.length === 0 && (
+        {status === "ready" && visible.length === 0 && (
           <p className="mt-12 rounded-card bg-surface-alt p-8 text-center text-ink-500">
             Ahora mismo no tengo autos de este tipo. Escríbeme y te aviso en cuanto llegue uno.
           </p>

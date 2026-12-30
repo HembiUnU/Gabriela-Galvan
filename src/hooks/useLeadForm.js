@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { site } from "@/data/site";
 import {
-  autoOptions,
   paymentOptions,
   budgetOptions,
   scheduleOptions,
@@ -39,7 +38,7 @@ function validate(values) {
 }
 
 /** Arma el mensaje que Gabriela recibe: ordenado y listo para responder. */
-function buildMessage(v) {
+function buildMessage(v, autoOptions) {
   return [
     `Hola ${site.name}, vi tu página y quiero información sobre un auto.`,
     "",
@@ -54,7 +53,7 @@ function buildMessage(v) {
     .join("\n");
 }
 
-export function useLeadForm() {
+export function useLeadForm(autoOptions) {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null); // { url, opened }
@@ -76,7 +75,7 @@ export function useLeadForm() {
       return;
     }
 
-    const url = waLink(buildMessage(values));
+    const url = waLink(buildMessage(values, autoOptions));
     track("lead_submit", {
       auto: values.auto,
       pago: values.pago,

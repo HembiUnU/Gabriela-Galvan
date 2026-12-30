@@ -6,3 +6,6 @@ dist-ssr
 *.local
 .DS_Store
 .vite
+
+# Almacén local del panel en desarrollo
+.data

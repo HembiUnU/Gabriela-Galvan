@@ -7,6 +7,7 @@ import { Inventario } from "@/components/sections/Inventario";
 import { About } from "@/components/sections/About";
 import { Process } from "@/components/sections/Process";
 import { LeadForm } from "@/components/sections/LeadForm";
+import { AutosProvider } from "@/context/AutosContext";
 
 /**
  * Orden de secciones = recorrido de compra:
@@ -18,7 +19,7 @@ import { LeadForm } from "@/components/sections/LeadForm";
  */
 export default function App() {
   return (
-    <>
+    <AutosProvider>
       <Header />
       <main>
         <Hero />
@@ -30,6 +31,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppFab />
-    </>
+    </AutosProvider>
   );
 }

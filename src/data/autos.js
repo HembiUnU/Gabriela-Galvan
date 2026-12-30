@@ -5,12 +5,10 @@
  * de Facebook se pasaron a campos estructurados; lo que el catálogo no dice
  * queda en null y la página lo omite (no se inventa nada).
  *
- * PARA MANTENERLO AL DÍA
- *  - Se vendió un auto: cambia `status` a "vendido" (se muestra con insignia
- *    unos días) o borra su bloque.
- *  - Llegó uno nuevo: copia un bloque, cambia los datos y sube sus fotos a
- *    public/autos/<id>/ como 01.jpg, 02.jpg… más un portada.jpg 800×600.
- *    Antes de subirlas, tapa las placas.
+ * IMPORTANTE: esto es solo el inventario INICIAL. Desde que existe el panel
+ * (/admin), Gabriela edita los autos ahí y se guardan en Vercel Blob; la
+ * página lee esos datos de /api/autos. Esta lista solo se usa si el panel
+ * todavía no tiene datos guardados o si la API falla.
  *
  * @typedef {Object} Auto
  * @property {string}  id           carpeta de fotos en public/autos/
@@ -28,23 +26,13 @@
  * @property {string|null} owners
  * @property {string[]} highlights  lo que destaca, en frases cortas
  * @property {string}  blurb        2–3 líneas, en voz de Gabriela
- * @property {number}  photos       cuántas fotos hay en la carpeta
+ * @property {number}  photos       cuántas fotos hay en la carpeta (en seedAutos: lista de rutas)
  * @property {"disponible"|"apartado"|"vendido"} status
  */
 
-/** Categorías del filtro. */
-export const types = [
-  { id: "suv", label: "SUV" },
-  { id: "hatchback", label: "Hatchback" },
-  { id: "sedan", label: "Sedán" },
-  { id: "familiar", label: "Familiar y van" },
-];
+import { types, statusMeta } from "./autoTypes.js";
 
-export const statusMeta = {
-  disponible: { label: "Disponible", tone: "emerald" },
-  apartado: { label: "Apartado", tone: "gold" },
-  vendido: { label: "Vendido", tone: "navy" },
-};
+export { types, statusMeta };
 
 /** @type {Auto[]} */
 const catalogo = [
@@ -270,19 +258,29 @@ export function autoTitle(a) {
   return [a.brand, a.model, a.version].filter(Boolean).join(" ");
 }
 
-function gallery(a) {
-  return Array.from({ length: a.photos }, (_, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    return { src: `/autos/${a.id}/${n}.jpg`, alt: `${autoTitle(a)} ${a.year}, foto ${i + 1}` };
-  });
-}
-
-export const autos = catalogo.map((a) => ({
+/**
+ * Inventario inicial, en el formato que guarda el panel de admin: `photos`
+ * pasa de número a lista de rutas. Se usa mientras el panel no tenga datos
+ * guardados, o si la API no responde.
+ */
+export const seedAutos = catalogo.map((a) => ({
   ...a,
-  title: autoTitle(a),
+  photos: Array.from({ length: a.photos }, (_, i) => `/autos/${a.id}/${String(i + 1).padStart(2, "0")}.jpg`),
   cover: `/autos/${a.id}/portada.jpg`,
-  gallery: gallery(a),
 }));
 
+/** Agrega lo que la página necesita para pintar un auto guardado. */
+export function normalizeAuto(a) {
+  const title = autoTitle(a);
+  return {
+    ...a,
+    title,
+    cover: a.cover || a.photos[0] || null,
+    gallery: a.photos.map((src, i) => ({ src, alt: `${title} ${a.year}, foto ${i + 1}` })),
+  };
+}
+
 /** Solo las categorías que tienen al menos un auto. */
-export const activeTypes = types.filter((t) => autos.some((a) => a.type === t.id));
+export function activeTypesOf(autos) {
+  return types.filter((t) => autos.some((a) => a.type === t.id));
+}

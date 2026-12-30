@@ -3,14 +3,20 @@ import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { Media } from "@/components/ui/Media";
 import { site, valueProp, lenders } from "@/data/site";
-import { autos } from "@/data/autos";
+import { useAutos } from "@/context/AutosContext";
 import { formatMXN } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 
-const minPrice = Math.min(...autos.map((a) => a.price));
-
 export function Hero() {
+  const { status, autos } = useAutos();
+  const forSale = autos.filter((a) => a.status !== "vendido");
+  const minPrice = forSale.length ? Math.min(...forSale.map((a) => a.price)) : null;
+  const stock =
+    status !== "ready" || minPrice === null
+      ? null
+      : `${forSale.length} ${forSale.length === 1 ? "auto" : "autos"} desde ${formatMXN(minPrice)}`;
+
   return (
     <section id="inicio" className="relative isolate overflow-hidden bg-navy-950">
       <Media
@@ -64,7 +70,7 @@ export function Hero() {
 
           <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-navy-200">
             <ShieldCheck className="size-4 shrink-0 text-gold-400" />
-            {autos.length} autos desde {formatMXN(minPrice)} · {site.affiliation}
+            {stock ? `${stock} · ${site.affiliation}` : site.affiliation}
           </p>
 
           <ul className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/12 pt-6">

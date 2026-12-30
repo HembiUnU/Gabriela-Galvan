@@ -1,4 +1,3 @@
-import { autos } from "@/data/autos";
 import { formatMXN } from "@/lib/format";
 
 /**
@@ -6,12 +5,14 @@ import { formatMXN } from "@/lib/format";
  * Todo es selección en lugar de texto libre: en móvil, cada campo abierto
  * que agregas cuesta envíos. Solo el nombre y el teléfono se escriben.
  */
-export const autoOptions = [
-  ...autos
-    .filter((a) => a.status !== "vendido")
-    .map((a) => ({ value: a.id, label: `${a.title} ${a.year} · ${formatMXN(a.price)}` })),
-  { value: "no-se", label: "Todavía no decido / quiero recomendaciones" },
-];
+export function buildAutoOptions(autos) {
+  return [
+    ...autos
+      .filter((a) => a.status !== "vendido")
+      .map((a) => ({ value: a.id, label: `${a.title} ${a.year} · ${formatMXN(a.price)}` })),
+    { value: "no-se", label: "Todavía no decido / quiero recomendaciones" },
+  ];
+}
 
 export const paymentOptions = [
   { value: "financiamiento", label: "Con financiamiento" },

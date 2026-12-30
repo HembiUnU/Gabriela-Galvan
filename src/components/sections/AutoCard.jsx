@@ -56,7 +56,7 @@ export function AutoCard({ auto, onOpen }) {
 
           <span className="absolute right-3 top-3 flex items-center gap-1 rounded-pill bg-navy-950/55 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
             <Images className="size-3.5" aria-hidden="true" />
-            <span className="tnum">{auto.photos}</span>
+            <span className="tnum">{auto.gallery.length}</span>
             <span className="sr-only">fotos</span>
           </span>
 
