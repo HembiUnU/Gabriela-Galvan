@@ -45,10 +45,10 @@ export const site = {
 
   /**
    * Pixel de Meta ("ID del conjunto de datos" en el Administrador de eventos).
-   * TODO: es un ID DE EJEMPLO. Sustituirlo por el real de Gabriela antes de
-   * publicar. Con null el pixel no se carga.
+   * TODO: poner aquí el ID real de Gabriela (15 o 16 dígitos, entre comillas).
+   * Mientras sea null el pixel no se carga.
    */
-  metaPixelId: "123456789012345",
+  metaPixelId: null,
 
   social: {
     /* TODO: Gabriela va a abrir un Facebook nuevo para los autos. Mientras
