@@ -8,9 +8,9 @@ Todo lo que está en esta carpeta se publica en la raíz del sitio:
 | Archivo | Dónde se ve | Proporción | Tamaño sugerido |
 |---|---|---|---|
 | `gabriela.jpg` | Sección "Sobre mí" | 4:5 vertical | 1200 × 1500 px |
-| `properties/hero.jpg` | Fondo de la portada | Horizontal amplia | 2400 × 1600 px |
-| `og/portada.jpg` | Vista previa al compartir por WhatsApp | 1.91:1 exacta | 1200 × 630 px |
-| `favicon.svg` | Icono de la pestaña | Cuadrada | 64 × 64 px |
+| `marca/hero.jpg` | Fondo de la portada | Horizontal amplia | 2400 × 1600 px |
+| `og/im-motors.jpg` | Vista previa al compartir por WhatsApp | 1.91:1 exacta | 1200 × 630 px |
+| `marca/favicon.png` | Icono de la pestaña | Cuadrada | 192 × 192 px |
 
 ## Dónde va cada foto
 
